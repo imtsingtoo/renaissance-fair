@@ -1,7 +1,7 @@
 ---
 name: discover
 description: Interview the owner about an app idea as Mona, then write the brief and feature list for approval. Use when the owner brings a new app idea or wants to change an app's scope.
-argument-hint: "[idea]"
+argument-hint: "[idea, and any wireframes]"
 ---
 
 # Discover
@@ -17,6 +17,11 @@ Start the `renaissance-fair:leon` agent (its Recall job), holding its result unt
 repository exists. Read what the owner has already written about the idea:
 `.studio/` and their idea notes. Never ask what the notes already answer.
 
+The owner can hand over wireframes at any point: photos of sketches, screenshots, PDFs or
+a Figma link. Look at them before asking about screens. Once the repository exists, copy
+the files unchanged into `.studio/wireframes/`, and put links in `links.md` there. If an
+image was pasted into the conversation and has no file, ask the owner to save it there.
+
 ## 2. Interview
 
 Ask one to three questions at a time and let each answer shape the next.
@@ -25,6 +30,8 @@ Ask one to three questions at a time and let each answer shape the next.
   someone for their share." Opinions about a hypothetical app are weak evidence.
 - Ask what they do today, what it costs them, and what they have already tried.
 - Ask who else uses it and what those people want.
+- Ask once whether they have sketches or wireframes. Walk through what they give you and
+  confirm how the screens connect.
 - When they name a feature, ask what it would let them do. The need may have a
   simpler answer.
 - Say so when an idea conflicts with something they said, or already exists as a
@@ -78,12 +85,15 @@ change. That withdraws its approval, so the owner has to approve it again.
 ## 4. Get approval
 
 Have Mona mock up the main screens (Design job) and Vero plan the tests (Plan job),
-at the same time. Send what they find back to Mona, record the answers in
-`.studio/decisions.md`, and `revise` the criteria now, while nothing is approved.
+at the same time. Then have Mona look for what is missing (Gaps job), with what both
+jobs found. Record the answers in `.studio/decisions.md`, and `revise` or `add`
+features now, while nothing is approved. If that changed the main journey or added a
+feature, repeat the Gaps job once.
 
-Show the owner the mockups and the features in plain language, with the assumptions,
-the non-goals and Mona's ranked questions, and ask which to approve. Start with
-anything that puts the app itself in doubt, such as a product that already does it. Record only what they approve, quoting them:
+Show the owner the mockups, any change Mona made to their wireframes, and the features
+in plain language, with the assumptions, the non-goals and Mona's ranked questions, and
+ask which to approve. Start with anything that puts the app itself in doubt, such as a
+product that already does it. Record only what they approve, quoting them:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" approve F1 F2 --quote "<their words>"
 
