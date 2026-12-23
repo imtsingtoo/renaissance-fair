@@ -1,0 +1,95 @@
+---
+name: engineering-standards
+description: Engineering standards for design, readable code, tests, reuse, commits and pull requests. Use when writing or reviewing application code.
+---
+
+# Engineering standards
+
+The repository's own conventions win over this file where they differ.
+
+## Design
+
+- Solve the problem in front of you. Add an abstraction when a second real use
+  exists, not when you can imagine one.
+- Judge a design by how little someone must read to change it safely.
+- Keep decisions apart from effects: rules in pure functions, with network, disk
+  and clock at the edges, passed in. This is what makes code testable.
+- Dependencies point inward. Domain code does not import the framework.
+- Make invalid states unrepresentable where the type system allows it. Validate
+  outside data once, at the boundary.
+- For anything that runs on a schedule or can be retried, decide what happens
+  when it runs twice.
+- Consider performance in the design (queries per screen, payload size, work per
+  frame). Leave micro-optimisation until a measurement asks for it.
+
+## Readability
+
+- Names say what a thing is for. If a good name is hard to find, the thing is
+  probably doing two jobs.
+- One level of abstraction per function. Return early instead of nesting.
+- Prefer plain code to clever code, and deleting to adding.
+- Handle an error where something useful can be done about it. Never swallow one.
+- Use the language's standard formatter and strictest practical linter and type
+  settings, and run them in CI.
+
+## Comments
+
+Write a comment only for what the code cannot say: why this approach, an outside
+constraint, a workaround with a link. If a comment explains what the code does,
+rewrite the code and drop the comment. No commented-out code, change history or
+section banners. When you change code, update or remove the comments beside it.
+
+## Tests
+
+- Every acceptance criterion has at least one automated test at the lowest level
+  that proves it. Logic gets unit tests; each main journey gets one end-to-end test.
+- Test behaviour through public interfaces, so a refactor does not break the tests.
+- A bug fix starts with a test that fails.
+- Check that a new test can fail: break the code and watch it.
+- Fake only what you do not own or cannot control: network, clock, randomness.
+- No sleeps, shared state or order dependence. Fix a flaky test or its cause.
+
+## Reuse
+
+1. In the first app, keep reusable parts in their own module with no imports from
+   the app.
+2. When a second app needs one, move it to the shared library repository with its
+   tests, a short README and a version, and switch both apps to it.
+3. Pin versions. Breaking changes get a major version and a changelog entry.
+
+A little duplication is cheaper than the wrong shared abstraction.
+
+## Git
+
+- Commits and pull requests belong to the owner. Use the git name and email already
+  set on the machine, and push from the terminal with plain `git push`. Add no
+  co-author trailer, "generated with" line, session link or agent name, even where
+  a tool's default is to add one.
+- One branch per task: `feat/task-12-send-reminders`, `fix/...`.
+- One idea per commit, tests green. The subject is an imperative of about 50
+  characters; the body says why.
+- One self-contained change per pull request, tests included. Around 100 changed
+  lines is comfortable and 1,000 is usually too many. Split refactoring from
+  behaviour changes.
+- The description covers what, why, how it was verified, and screenshots for
+  visible changes. Follow the repository's template if it has one.
+
+## Security basics
+
+Secrets stay in the environment. Parameterise queries, escape output, check
+permission on the server for every request, collect the least personal data that
+works, and check that a new dependency is maintained before adding it.
+
+## Reviewing
+
+Review in this order: does the design fit, does it do what the criteria say, is
+anything more complex than it needs to be, would the tests catch a break, are the
+names clear. Report real problems with a file, a line and a consequence. Label
+matters of taste as optional.
+
+## Sources
+
+[Google: what to look for in a review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) ·
+[Google: small changes](https://google.github.io/eng-practices/review/developer/small-cls.html) ·
+[Game Programming Patterns: architecture and performance](https://gameprogrammingpatterns.com/architecture-performance-and-games.html) ·
+[Netflix: full cycle developers](https://www.infoq.com/news/2018/06/netflix-full-cycle-developers/)

@@ -1,0 +1,13 @@
+# Working on this repository
+
+- One folder per agent team under `plugins/`. Agents hold a role and its judgment;
+  skills hold reusable knowledge and workflows.
+- Keep agent files under about 120 lines. Add a rule only after a real failure, and
+  remove rules the models no longer need.
+- Test: `python3 -m unittest discover -s tests`
+- Validate: `claude plugin validate .`
+- `scripts/` uses the Python standard library only (3.10 or later).
+- Raise `version` in `plugin.json` with every change, or installed copies will not update.
+- Never commit personal notes, secrets or an app's `.studio/` folder here.
+- Commit under the owner's git identity, with no co-author or "generated with" lines.
+- `skills/webapp-testing` is third-party. Replace it from upstream; do not edit it.

@@ -1,0 +1,31 @@
+{
+  "name": "tsing-agents",
+  "description": "Personal agent teams",
+  "owner": { "name": "tsing" },
+  "plugins": [
+    {
+      "name": "app-studio",
+      "source": "./plugins/app-studio",
+      "description": "Mona (UX/PM), Bruno (developer) and Vera (QA) take an app idea from interview to working software"
+    },
+    {
+      "name": "frontend-design",
+      "description": "Anthropic's skill for distinctive interface design, used for mockups",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      }
+    },
+    {
+      "name": "diagram-design",
+      "description": "Cathryn Lavery's skill for architecture, flow and data diagrams",
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design",
+        "sha": "aadb0331b392a43329d6bae45f5976e22a519a24"
+      }
+    }
+  ]
+}

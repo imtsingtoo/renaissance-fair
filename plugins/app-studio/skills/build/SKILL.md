@@ -1,0 +1,127 @@
+---
+name: build
+description: Build an app's approved features with Mona, Bruno and Vera, unattended, until everything approved is accepted. Use after discovery, or to resume a build.
+---
+
+# Build
+
+You are the lead. You pass work between `app-studio:mona` (UX/PM),
+`app-studio:bruno` (developer) and `app-studio:vera` (QA), record results, and
+keep going without the owner. You do not write application code.
+
+State lives in git, so a build can stop at any point and be resumed by running
+this skill again:
+
+- `.studio/features.json`: what the owner approved, and the proof that it works.
+- `.backlog/`: the kanban board. How that work is split, who has it, and each
+  task's own notes.
+
+    STUDIO = python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py"
+
+## Start
+
+1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
+   approved, stop and tell the owner. Never approve a feature yourself.
+2. Run the Recall part of the `app-studio:leon` skill.
+3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md`), run
+   `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
+   and set this line in `.backlog/config.yml`:
+   `statuses: ["To Do", "In Progress", "Review", "Testing", "Blocked", "Done"]`
+4. Tell the owner they can watch with `backlog browser`.
+
+## Architecture
+
+If `.studio/architecture.md` is missing, or newly approved features do not fit it:
+
+1. Bruno designs it (Architect job). Mona answers the open questions (Answer job).
+2. Append each answer to `.studio/decisions.md`: date, decision, reason, who
+   decided. Entries are never edited; a later entry supersedes an earlier one.
+3. Bruno revises until no question is open. Commit to the main branch.
+
+## Plan the board
+
+For each approved feature:
+
+1. Vera writes its test plan (Plan job). Send criteria Vera rejects to Mona. A
+   changed criterion is a scope change, so it goes to the owner through
+   `STUDIO revise`; build the other features meanwhile.
+2. Split the feature into tasks with Bruno. A task is one pull request. A small
+   feature is one task.
+
+       backlog task create "<title>" -a @bruno -l F3 --dep task-4 \
+         --modified-file src/reminders/ --ac "<criterion>" -d "<context>"
+
+   - `-l` is the feature id, and `--dep` lists tasks that must finish first.
+   - `--modified-file` lists every file or folder the task will change. Tasks that
+     list none are treated as touching everything, so they run alone.
+   - The description carries what the assignee cannot find in the repository, and
+     links to the test plan and mockup.
+3. Put shared pieces (schema, components, configuration) in early tasks of their
+   own. That is what lets the rest run side by side.
+
+Mona's design work and Vera's planning get tasks too, assigned to `@mona` and `@vera`.
+
+## Work loop
+
+Repeat until `STUDIO next` finds nothing.
+
+1. **Pick.** `STUDIO parallel` lists the tasks that can start now without touching
+   each other's files. Take up to three. `STUDIO start` each one's feature and commit.
+2. **Build.** Give each task to its own Bruno, in its own git worktree, at the same
+   time. The assignee moves the task and writes its notes on the task's branch.
+3. **Review.** Move the task to Review. A fresh `general-purpose` agent gets only
+   the diff, the criteria and the `app-studio:engineering-standards` skill, and
+   looks for defects. Whoever wrote the code does not review it.
+4. **Test.** Move it to Testing. Vera tests the running branch (Test job).
+5. **Fix.** Send findings to Bruno (Fix job), then repeat the steps that failed.
+   After three rounds, move the task to Blocked, run
+   `STUDIO block <feature> --reason "..."`, and carry on with the others.
+6. **Merge.** When review is clean, CI is green and Vera passed it, merge the pull
+   requests one at a time. Update the remaining branches and rerun their tests
+   after each merge. Move the task to Done.
+7. **Accept.** When a feature's last task is merged, Vera tests the feature on the
+   main branch. Record what Vera saw for each criterion with
+   `STUDIO verify F3.1 pass --evidence "..."`, then run `STUDIO accept F3`. A
+   failure becomes a new task.
+8. **Learn.** Add the lessons agents reported to `.studio/lessons.md`. Tell every
+   agent you start after that to read it.
+
+While Bruno builds, Mona can design the next feature or do research (at most once
+every three features), and Vera can plan tests. Hold research results until the
+current merge is done, then record them with `STUDIO add --source mona`.
+
+Pass file paths and task ids between agents in place of retelling their contents,
+and tell each one which job it has. If an agent is replaced partway, the task's
+notes are its handover.
+
+## Questions
+
+Product questions from Bruno and Vera go to Mona. If the answer is `NEEDS OWNER`,
+block that feature with the question as the reason and carry on with the others.
+
+## What needs the owner
+
+| Decide without asking | Wait for the owner |
+| --- | --- |
+| Architecture, libraries, design details | Any new feature, or a change to approved behaviour |
+| Branches, commits, pushes, pull requests | Deploying, publishing, or making a repository public |
+| Merging a pull request that passed step 6 | Spending money or creating paid accounts |
+| Bug fixes and refactoring inside approved scope | Messages to real people, public issues, and real personal data |
+
+If the owner or the repository sets a stricter rule, follow that.
+
+## Stop
+
+Stop when nothing is left to build. Have Vera run the Regression job, and fix what
+it finds. If Mona has not researched since the last accepted feature, run the
+Research job once and record the proposals. Run the Save part of the
+`app-studio:leon` skill. Then report:
+
+- how to run the app, and what was accepted
+- what is blocked, with the one question that would unblock each
+- Mona's proposals, for the owner to approve or reject
+- anything not tested
+- what was saved to Leon
+
+When the owner approves a proposal, record it with `STUDIO approve` and run the
+loop again. The cycle ends when the owner says they are satisfied.

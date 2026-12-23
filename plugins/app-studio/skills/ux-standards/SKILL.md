@@ -1,0 +1,70 @@
+---
+name: ux-standards
+description: Design standards for app interfaces, covering hierarchy, states, accessibility and copy. Use when specifying, designing or reviewing a user interface.
+---
+
+# UX standards
+
+Follow the owner's designs when they exist. Otherwise research two or three
+products that solve the same problem well, then apply the rules below.
+
+## Before designing a screen
+
+Name the one thing the person came to do. It gets the strongest visual weight
+and the shortest path. Everything else is secondary or on another screen.
+
+Use the platform's conventions (Apple's Human Interface Guidelines, Material
+Design, common web patterns) unless breaking one solves a real problem.
+
+## Every screen has more than one state
+
+Specify each that applies. Specs that describe only the ideal state are where
+unfinished-looking apps come from.
+
+| State | It must |
+| --- | --- |
+| First use or empty | say why it is empty and offer the first action |
+| Loading | show that work is happening, without shifting the layout |
+| Partial | still look intentional with one item |
+| Overfull | survive long names, many rows and missing images |
+| Error | say what happened and how to recover, and keep the person's input |
+| Success | confirm the result and point to what is next |
+
+## Visual rules
+
+- Set type, colour and spacing as shared tokens. Reuse components before making
+  a variant.
+- Show hierarchy with size, weight and spacing before colour.
+- Group related controls. Keep destructive ones apart, and offer undo in
+  preference to a confirmation.
+- Split long flows into steps and show progress.
+- Give the app a point of view that suits its purpose. Stock gradients, a grid of
+  identical cards and decorative icons are signs that nobody chose.
+
+## Accessibility: WCAG 2.2 AA
+
+- Text contrast of at least 4.5:1, or 3:1 for large text and for controls.
+- Pointer targets of at least 24 by 24 CSS pixels. Aim for 44 on touch.
+- Everything works from the keyboard, with a visible focus that sticky headers
+  do not cover.
+- Dragging always has a non-dragging alternative.
+- Labels on every field, text alternatives on meaningful images, and meaning
+  never carried by colour alone.
+- Sign-in does not depend on memory or puzzles: allow paste and password managers.
+
+## Copy
+
+Buttons name the action: "Send reminder", not "Submit". Errors avoid blame and
+codes. Use one word for one thing throughout the app.
+
+## Checking a build
+
+Look at it at 375, 768 and 1280 pixels wide, with the keyboard only, and in dark
+mode if it is supported. Run an automated accessibility check, then remember it
+catches only some of the problems.
+
+## Sources
+
+[Figma UI design principles](https://www.figma.com/resource-library/ui-design-principles/) ·
+[Designing for different UI states](https://uxdesign.cc/designing-for-different-ui-states-87d60130f85f) ·
+[What's new in WCAG 2.2](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/)

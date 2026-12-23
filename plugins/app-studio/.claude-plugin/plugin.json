@@ -1,0 +1,15 @@
+{
+  "name": "app-studio",
+  "version": "0.2.0",
+  "description": "Mona (UX/PM), Bruno (developer) and Vera (QA) take an app idea from interview to working software",
+  "author": { "name": "tsing" },
+  "dependencies": ["frontend-design", "diagram-design"],
+  "userConfig": {
+    "leon_vault": {
+      "type": "directory",
+      "title": "Leon vault",
+      "description": "The notes folder that contains Leon's _brain folder. Lessons are read from and saved to it.",
+      "default": ""
+    }
+  }
+}
