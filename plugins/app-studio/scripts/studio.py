@@ -12,8 +12,10 @@ from pathlib import Path, PurePosixPath
 
 LEDGER = Path(".studio/features.json")
 STATUSES = ("proposed", "approved", "building", "blocked", "accepted")
+CLEARED = ("approved", "building", "accepted")
 SOURCES = ("owner", "mona")
 UNDERWAY = ("In Progress", "Review", "Testing")
+FINISHED = "Done"
 BOARD_COMMAND = ("backlog", "task", "list", "--json")
 
 
@@ -91,9 +93,7 @@ def approve(ledger, feature_id, quote, on):
 
 def start(ledger, feature_id):
     feature = require_status(ledger, feature_id, "approved", "building", "blocked")
-    waiting = unmet_dependencies(ledger, feature)
-    if waiting:
-        raise LedgerError(f"{feature_id} waits for {', '.join(waiting)}")
+    require_dependencies(ledger, feature, CLEARED)
     feature.update(status="building", blocked_reason=None)
 
 
@@ -118,13 +118,14 @@ def accept(ledger, feature_id):
     unproven = unproven_criteria(feature)
     if unproven:
         raise LedgerError(f"not passed: {', '.join(unproven)}")
+    require_dependencies(ledger, feature, ("accepted",))
     feature["status"] = "accepted"
 
 
 def next_feature(ledger):
     for status in ("building", "approved"):
         for feature in ledger["features"]:
-            if feature["status"] == status and not unmet_dependencies(ledger, feature):
+            if feature["status"] == status and not waiting_on(ledger, feature, CLEARED):
                 return feature
     return None
 
@@ -140,12 +141,18 @@ def require_status(ledger, feature_id, *allowed):
     return feature
 
 
-def unmet_dependencies(ledger, feature):
+def waiting_on(ledger, feature, sufficient):
     return [
         dependency
         for dependency in feature["depends_on"]
-        if find(ledger, dependency)["status"] != "accepted"
+        if find(ledger, dependency)["status"] not in sufficient
     ]
+
+
+def require_dependencies(ledger, feature, sufficient):
+    waiting = waiting_on(ledger, feature, sufficient)
+    if waiting:
+        raise LedgerError(f"{feature['id']} waits for {', '.join(waiting)}")
 
 
 def unproven_criteria(feature):
@@ -185,16 +192,36 @@ def tasks_collide(first, second):
     )
 
 
+def without_collisions(candidates, underway=()):
+    """Keep candidates, in board order, that touch no file another kept task touches."""
+    kept = []
+    for task in candidates:
+        if not any(tasks_collide(task, other) for other in [*underway, *kept]):
+            kept.append(task)
+    return kept
+
+
 def parallel_tasks(tasks, buildable):
-    """Pick ready tasks, in board order, that collide with nothing already underway."""
-    chosen = [task for task in tasks if task["status"] in UNDERWAY]
-    already_underway = len(chosen)
-    for task in tasks:
-        if not task["isReady"] or not buildable.intersection(task["labels"]):
-            continue
-        if not any(tasks_collide(task, other) for other in chosen):
-            chosen.append(task)
-    return chosen[already_underway:]
+    underway = [task for task in tasks if task["status"] in UNDERWAY]
+    ready = [
+        task for task in tasks if task["isReady"] and buildable.intersection(task["labels"])
+    ]
+    return without_collisions(ready, underway)
+
+
+def rounds(tasks):
+    """Forecast which unfinished tasks could run together if every feature were approved."""
+    remaining = [task for task in tasks if task["status"] != FINISHED]
+    forecast = []
+    while remaining:
+        unfinished = {task["id"] for task in remaining}
+        ready = [task for task in remaining if unfinished.isdisjoint(task["dependencies"])]
+        if not ready:
+            raise LedgerError(f"tasks wait for each other: {', '.join(sorted(unfinished))}")
+        together = without_collisions(ready)
+        forecast.append(together)
+        remaining = [task for task in remaining if task not in together]
+    return forecast
 
 
 def buildable_features(ledger):
@@ -202,7 +229,7 @@ def buildable_features(ledger):
         feature["id"]
         for feature in ledger["features"]
         if feature["status"] in ("approved", "building")
-        and not unmet_dependencies(ledger, feature)
+        and not waiting_on(ledger, feature, CLEARED)
     }
 
 
@@ -219,6 +246,13 @@ def read_board():
 def describe_task(task):
     files = ", ".join(task["modifiedFiles"]) or "any file, so runs alone"
     return f"{task['id']:<9} {' '.join(task['assignees'])}  {task['title']}  ({files})"
+
+
+def describe_rounds(forecast):
+    return "\n".join(
+        f"Round {number}\n" + "\n".join(f"  {describe_task(task)}" for task in together)
+        for number, together in enumerate(forecast, start=1)
+    )
 
 
 def describe(feature):
@@ -252,7 +286,7 @@ def parse_arguments(arguments):
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("init").add_argument("app")
-    for name in ("status", "check", "next", "parallel"):
+    for name in ("status", "check", "next", "parallel", "preview"):
         commands.add_parser(name)
     for name in ("start", "accept"):
         commands.add_parser(name).add_argument("id")
@@ -308,6 +342,8 @@ def run(options, path=LEDGER, board=read_board):
     if options.command == "parallel":
         tasks = parallel_tasks(board(), buildable_features(ledger))
         return "\n".join(map(describe_task, tasks)) or "no task can start now"
+    if options.command == "preview":
+        return describe_rounds(rounds(board())) or "no unfinished tasks"
 
     message = change(ledger, options)
     save(ledger, path)

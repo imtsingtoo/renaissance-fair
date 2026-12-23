@@ -13,7 +13,7 @@ Idea: $ARGUMENTS
 
 ## 1. Prepare
 
-Run the Recall part of the `app-studio:leon` skill, holding its result until the
+Start the `app-studio:leon` agent (its Recall job), holding its result until the
 repository exists. Read what the owner has already written about the idea:
 `.studio/` and their idea notes. Never ask what the notes already answer.
 
@@ -38,6 +38,15 @@ Then play it back in a short paragraph and correct it with them.
 If the owner says to just get on with it, stop asking, and list your assumptions
 in the brief.
 
+## Dry run
+
+If the owner wants to see the plan without building, run steps 3 and 4 and the
+Architecture and Plan the board parts of `app-studio:build` with no repository on
+GitHub. Leave every feature `proposed`: never write an approval the owner did not
+give. `studio.py preview` shows how the board would run. Start
+`app-studio:leon` as in any other run: Recall first, Distil last. Finish with the
+artifacts, the questions only the owner can answer, and what Leon learned.
+
 ## 3. Write the spec
 
 If the app has no repository, create a private one in the owner's GitHub account
@@ -51,11 +60,9 @@ Then:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" init "<app name>"
 
-Write `.studio/brief.md` with these sections: Problem, People, Main journey,
-Success, Non-goals, Constraints, Assumptions. One page.
-
-Get the features from the `app-studio:mona` agent (its Spec job; give it the
-interview notes in full), check them against what the owner said, and add each one:
+Give the `app-studio:mona` agent the interview notes in full (its Spec job). Check
+what it returns against what the owner said, save its brief as `.studio/brief.md`
+and its findings as `.studio/research.md`, and add each feature:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" add --source owner \
       --title "..." --story "..." --criterion "Given ... when ... then ..."
@@ -67,13 +74,17 @@ change. That withdraws its approval, so the owner has to approve it again.
 
 ## 4. Get approval
 
-Have Mona mock up the main screens (Design job). Show the owner the mockups and the
-features in plain language, with the assumptions and non-goals, and ask which to
-approve. Record only what they approve, quoting them:
+Have Mona mock up the main screens (Design job) and Vero plan the tests (Plan job),
+at the same time. Send what they find back to Mona, record the answers in
+`.studio/decisions.md`, and `revise` the criteria now, while nothing is approved.
+
+Show the owner the mockups and the features in plain language, with the assumptions,
+the non-goals and Mona's ranked questions, and ask which to approve. Start with
+anything that puts the app itself in doubt, such as a product that already does it. Record only what they approve, quoting them:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" approve F1 F2 --quote "<their words>"
 
 Silence, enthusiasm or a past approval of something else is not approval.
 
-Capture any correction or preference the owner gave, using the `app-studio:leon`
-skill. Commit `.studio/`, then offer to start `/app-studio:build`.
+Give any correction or preference the owner stated to `app-studio:leon` (Capture job),
+word for word. Commit `.studio/`, then offer to start `/app-studio:build`.

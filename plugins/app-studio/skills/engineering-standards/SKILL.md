@@ -17,8 +17,15 @@ The repository's own conventions win over this file where they differ.
 - Dependencies point inward. Domain code does not import the framework.
 - Make invalid states unrepresentable where the type system allows it. Validate
   outside data once, at the boundary.
-- For anything that runs on a schedule or can be retried, decide what happens
-  when it runs twice.
+- For anything that runs on a schedule or can be retried, decide what happens when
+  it runs twice, when two runs overlap, and when it stops between acting and
+  recording. If you cannot tell whether a message went out, flag it for a person
+  instead of sending it again.
+- Copy amounts and terms into the record when they take effect, so that later edits
+  cannot change the past.
+- Count repeating dates from the first one, never from the previous one: 31 January,
+  28 February, 31 March. "Three days before" is calendar days, not 72 hours.
+- Keep money in whole cents, and say who gets the remainder.
 - Consider performance in the design (queries per screen, payload size, work per
   frame). Leave micro-optimisation until a measurement asks for it.
 
@@ -51,8 +58,8 @@ section banners. When you change code, update or remove the comments beside it.
 
 ## Reuse
 
-1. In the first app, keep reusable parts in their own module with no imports from
-   the app.
+1. In the first app, keep reusable parts in their own folder with no imports from
+   the app, and publish nothing.
 2. When a second app needs one, move it to the shared library repository with its
    tests, a short README and a version, and switch both apps to it.
 3. Pin versions. Breaking changes get a major version and a changelog entry.

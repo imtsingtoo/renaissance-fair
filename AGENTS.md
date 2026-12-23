@@ -8,7 +8,7 @@
 - Validate: `claude plugin validate .`
 - `scripts/` uses the Python standard library only (3.10 or later).
 - Raise `version` in `plugin.json` with every change, or installed copies will not update.
-- Never commit personal notes, secrets or an app's `.studio/` folder here.
+- Never commit personal notes, secrets or a real app's `.studio/` folder here.
 - Commit under the owner's git identity, with no co-author or "generated with" lines.
 - `skills/webapp-testing` is third-party. Replace it from upstream; do not edit it.
 - Name agents after Italian Renaissance figures who fit the role, in one short word: Leon

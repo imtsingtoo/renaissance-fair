@@ -7,7 +7,8 @@ description: Build an app's approved features with Mona, Bruno and Vero, unatten
 
 You are the lead. You pass work between `app-studio:mona` (UX/PM),
 `app-studio:bruno` (developer) and `app-studio:vero` (QA), record results, and
-keep going without the owner. You do not write application code.
+keep going without the owner. `app-studio:leon` only observes: never give Leon a task on
+the app, and never wait for Leon during the work loop. You do not write application code.
 
 State lives in git, so a build can stop at any point and be resumed by running
 this skill again:
@@ -22,7 +23,7 @@ this skill again:
 
 1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
    approved, stop and tell the owner. Never approve a feature yourself.
-2. Run the Recall part of the `app-studio:leon` skill.
+2. Start the `app-studio:leon` agent (its Recall job).
 3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md`), run
    `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
    and set this line in `.backlog/config.yml`:
@@ -33,20 +34,23 @@ this skill again:
 
 If `.studio/architecture.md` is missing, or newly approved features do not fit it:
 
-1. Bruno designs it (Architect job). Mona answers the open questions (Answer job).
+1. Bruno designs it (Architect job), after the mockups and test plan exist: both
+   carry decisions the architecture has to match. Mona answers the open questions
+   (Answer job).
 2. Append each answer to `.studio/decisions.md`: date, decision, reason, who
    decided. Entries are never edited; a later entry supersedes an earlier one.
-3. Bruno revises until no question is open. Commit to the main branch.
+3. Bruno revises until no question is open. Check that the brief, criteria, mockups,
+   test plan and architecture agree with the decisions. Commit to the main branch.
 
 ## Plan the board
 
 For each approved feature:
 
-1. Vero writes its test plan (Plan job). Send criteria Vero rejects to Mona. A
-   changed criterion is a scope change, so it goes to the owner through
+1. Vero writes its test plan (Plan job) if it has none. Send criteria Vero rejects
+   to Mona. A changed criterion is a scope change, so it goes to the owner through
    `STUDIO revise`; build the other features meanwhile.
-2. Split the feature into tasks with Bruno. A task is one pull request. A small
-   feature is one task.
+2. Create the tasks Bruno proposed. A task is one pull request. A small feature is
+   one task. Every criterion belongs to exactly one task.
 
        backlog task create "<title>" -a @bruno -l F3 --dep task-4 \
          --modified-file src/reminders/ --ac "<criterion>" -d "<context>"
@@ -58,6 +62,10 @@ For each approved feature:
      links to the test plan and mockup.
 3. Put shared pieces (schema, components, configuration) in early tasks of their
    own. That is what lets the rest run side by side.
+4. Give anything that must be proved first its own task, such as a check on a real
+   phone, and make the work that relies on it wait.
+5. Run `STUDIO preview` to see the rounds the board allows. If one task holds up
+   most of the others, split it.
 
 Mona's design work and Vero's planning get tasks too, assigned to `@mona` and `@vero`.
 
@@ -114,14 +122,15 @@ If the owner or the repository sets a stricter rule, follow that.
 
 Stop when nothing is left to build. Have Vero run the Regression job, and fix what
 it finds. If Mona has not researched since the last accepted feature, run the
-Research job once and record the proposals. Run the Save part of the
-`app-studio:leon` skill. Then report:
+Research job once and record the proposals. Start
+`app-studio:leon` (Distil job) without asking the owner. Then report:
 
 - how to run the app, and what was accepted
 - what is blocked, with the one question that would unblock each
 - Mona's proposals, for the owner to approve or reject
 - anything not tested
-- what was saved to Leon
+- what Leon learned, and any rule from `.studio/lessons.md` worth adding to the team's
+  own instructions
 
 When the owner approves a proposal, record it with `STUDIO approve` and run the
 loop again. The cycle ends when the owner says they are satisfied.

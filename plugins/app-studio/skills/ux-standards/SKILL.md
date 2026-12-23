@@ -5,8 +5,8 @@ description: Design standards for app interfaces, covering hierarchy, states, ac
 
 # UX standards
 
-Follow the owner's designs when they exist. Otherwise research two or three
-products that solve the same problem well, then apply the rules below.
+Follow the owner's designs when they exist. These rules win over a design skill's
+own style where the two differ.
 
 ## Before designing a screen
 

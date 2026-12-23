@@ -68,13 +68,23 @@ class LedgerTest(unittest.TestCase):
         self.assertIsNone(feature["approval"])
         self.assertEqual(len(studio.unproven_criteria(feature)), 3)
 
-    def test_dependencies_are_built_first(self):
+    def test_feature_waits_until_its_dependency_is_approved(self):
         second = self.add("Send reminders", [self.first])
         self.approve(second)
         self.assertIsNone(studio.next_feature(self.ledger))
+        with self.assertRaisesRegex(studio.LedgerError, "waits for F1"):
+            studio.start(self.ledger, second)
         self.approve(self.first)
+        studio.start(self.ledger, second)
+
+    def test_feature_is_accepted_after_its_dependency(self):
+        second = self.add("Send reminders", [self.first])
+        self.approve(self.first)
+        self.approve(second)
+        with self.assertRaisesRegex(studio.LedgerError, "waits for F1"):
+            self.finish(second)
         self.finish(self.first)
-        self.assertEqual(studio.next_feature(self.ledger)["id"], second)
+        studio.accept(self.ledger, second)
 
     def test_interrupted_feature_is_resumed_before_new_work(self):
         second = self.add("Send reminders")
@@ -95,7 +105,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(len(studio.problems(self.ledger)), 2)
 
 
-def board_task(name, *files, status="To Do", ready=True, feature="F1"):
+def board_task(name, *files, status="To Do", ready=True, feature="F1", after=()):
     return {
         "id": name,
         "title": name,
@@ -104,6 +114,7 @@ def board_task(name, *files, status="To Do", ready=True, feature="F1"):
         "labels": [feature],
         "assignees": ["@bruno"],
         "modifiedFiles": list(files),
+        "dependencies": list(after),
     }
 
 
@@ -138,6 +149,30 @@ class ParallelTest(unittest.TestCase):
         self.assertEqual(self.chosen(waiting, unapproved), [])
 
 
+class ForecastTest(unittest.TestCase):
+    def forecast(self, *tasks):
+        return [[task["id"] for task in together] for together in studio.rounds(tasks)]
+
+    def test_tasks_follow_their_dependencies_and_share_no_files(self):
+        self.assertEqual(
+            self.forecast(
+                board_task("setup", "config"),
+                board_task("api", "src/api.ts", after=["setup"]),
+                board_task("ui", "src/ui.ts", after=["setup"]),
+                board_task("api-again", "src/api.ts", after=["setup"]),
+            ),
+            [["setup"], ["api", "ui"], ["api-again"]],
+        )
+
+    def test_finished_tasks_are_left_out(self):
+        finished = board_task("a", "x", status="Done")
+        self.assertEqual(self.forecast(finished, board_task("b", "y", after=["a"])), [["b"]])
+
+    def test_tasks_that_wait_for_each_other_are_reported(self):
+        with self.assertRaisesRegex(studio.LedgerError, "wait for each other"):
+            self.forecast(board_task("a", after=["b"]), board_task("b", after=["a"]))
+
+
 class CommandTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -169,6 +204,14 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(studio.run(options, self.path, board), "no task can start now")
         self.run_command("approve", "F1", "--quote", "go")
         self.assertIn("TASK-1", studio.run(options, self.path, board))
+
+    def test_preview_needs_no_approval_and_changes_nothing(self):
+        self.run_command("init", "demo")
+        before = self.path.read_text()
+        board = lambda: [board_task("TASK-1", "src/plan.ts")]  # noqa: E731
+        options = studio.parse_arguments(["preview"])
+        self.assertIn("TASK-1", studio.run(options, self.path, board))
+        self.assertEqual(self.path.read_text(), before)
 
     def test_init_never_overwrites(self):
         self.run_command("init", "demo")
