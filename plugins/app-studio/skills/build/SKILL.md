@@ -7,8 +7,8 @@ description: Build an app's approved features with Mona, Bruno and Vero, unatten
 
 You are the lead. You pass work between `app-studio:mona` (UX/PM),
 `app-studio:bruno` (developer) and `app-studio:vero` (QA), record results, and
-keep going without the owner. `app-studio:leon` only observes: never give Leon a task on
-the app, and never wait for Leon during the work loop. You do not write application code.
+keep going without the owner. `app-studio:luca` observes and `app-studio:leon`
+remembers: neither works on the app, and the work loop never waits for them. You do not write application code.
 
 State lives in git, so a build can stop at any point and be resumed by running
 this skill again:
@@ -98,8 +98,10 @@ While Bruno builds, Mona can design the next feature or do research (at most onc
 every three features), and Vero can plan tests. Hold research results until the
 current merge is done, then record them with `STUDIO add --source mona`.
 
-Pass file paths and task ids between agents in place of retelling their contents,
-and tell each one which job it has. If an agent is replaced partway, the task's
+Start every agent's instructions with a label: the job, then the feature and task if it
+has them, such as `[Implement F3 TASK-7]`, `[Review F3 TASK-7]` or `[Regression]`. That is
+how token use is traced to work. Pass file paths and task ids between agents in place of
+retelling their contents. If an agent is replaced partway, the task's
 notes are its handover.
 
 ## Questions
@@ -122,13 +124,15 @@ If the owner or the repository sets a stricter rule, follow that.
 
 Stop when nothing is left to build. Have Vero run the Regression job, and fix what
 it finds. If Mona has not researched since the last accepted feature, run the
-Research job once and record the proposals. Start
-`app-studio:leon` (Distil job) without asking the owner. Then report:
+Research job once and record the proposals. Then,
+without asking the owner, start `app-studio:luca`, and when Luca is done,
+`app-studio:leon` (Distil job). Commit `.studio/`, then report:
 
 - how to run the app, and what was accepted
 - what is blocked, with the one question that would unblock each
 - Mona's proposals, for the owner to approve or reject
 - anything not tested
+- where the tokens went, from Luca: the total, the largest share, and what to change
 - what Leon learned, and any rule from `.studio/lessons.md` worth adding to the team's
   own instructions
 

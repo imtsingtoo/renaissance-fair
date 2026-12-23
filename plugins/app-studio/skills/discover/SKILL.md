@@ -43,9 +43,10 @@ in the brief.
 If the owner wants to see the plan without building, run steps 3 and 4 and the
 Architecture and Plan the board parts of `app-studio:build` with no repository on
 GitHub. Leave every feature `proposed`: never write an approval the owner did not
-give. `studio.py preview` shows how the board would run. Start
-`app-studio:leon` as in any other run: Recall first, Distil last. Finish with the
-artifacts, the questions only the owner can answer, and what Leon learned.
+give. `studio.py preview` shows how the board would run. Run
+`app-studio:leon` (Recall) first, and finish as a build does, with `app-studio:luca`
+and then `app-studio:leon` (Distil). Report the artifacts, the questions only the owner
+can answer, where the tokens went, and what Leon learned.
 
 ## 3. Write the spec
 
@@ -60,7 +61,9 @@ Then:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" init "<app name>"
 
-Give the `app-studio:mona` agent the interview notes in full (its Spec job). Check
+Give the `app-studio:mona` agent the interview notes in full (its Spec job). Start every
+agent's instructions with a label such as `[Spec]` or `[Design F2]`, so that Luca can tell
+what its tokens were for. Check
 what it returns against what the owner said, save its brief as `.studio/brief.md`
 and its findings as `.studio/research.md`, and add each feature:
 

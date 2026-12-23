@@ -9,7 +9,8 @@ Personal agent teams, one plugin per team.
 | **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens, researches what is next. |
 | **Bruno** | Developer. Designs the architecture and builds approved features on branches, with tests and pull requests. Several copies can work side by side. |
 | **Vero** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
-| **Leon** | Observer. Watches the others from outside, never joins in, and distils general technology concepts into your knowledge base after every run. |
+| **Luca** | Observer. Watches the others from outside, never joins in, and reports where the tokens went and why. |
+| **Leon** | Memory. Recalls what you already know before a run, and distils general technology concepts into your knowledge base after it. |
 
 ```mermaid
 flowchart LR
@@ -18,7 +19,7 @@ flowchart LR
   Accept -- fails --> Build
   Accept -- passes --> Merge --> More{Approved work left?}
   More -- yes --> Board
-  More -- no --> Leon[(Leon distils concepts)] --> Propose[Mona proposes] --> Gate
+  More -- no --> Luca[Luca reports tokens] --> Leon[(Leon distils concepts)] --> Propose[Mona proposes] --> Gate
 ```
 
 ### Install
@@ -50,6 +51,7 @@ Open a folder for the app and run:
 | `architecture.md` | how it is built and why |
 | `decisions.md` | append-only log of what was decided and by whom |
 | `lessons.md` | what Leon already knew, and what this app taught. These stay with the app |
+| `usage.md` | where the tokens went, from Luca |
 | `mockups/` | screens as HTML, the journey, design tokens and components |
 | `test-plan.md` | test cases for every criterion, written before the code |
 
@@ -64,12 +66,15 @@ a recorded approval, to accept one without evidence for every criterion, or to
 continue one whose scope changed after approval. It records approvals but cannot
 prove who gave them, so the quotes are there for you to check.
 
-### How Leon watches
+### Where the tokens go
 
-A hook notes each agent's final report, tool calls and token counts when it finishes,
-in the plugin's own data folder on your machine. At the end of a run Leon reads those notes and
-files at most two new concept pages, each with a published source. App details stay in
-the app's repository.
+When an agent finishes, a hook writes down what it spent and on what, in the plugin's data
+folder on your machine. This is done by a script, so tracking costs no tokens. At the end
+of a run Luca explains the numbers in `.studio/usage.md`: by agent, job, feature, kind of
+token and tool. Ask "where did the tokens go?" at any time, inside the app's folder.
+
+It counts only work done in a folder that has `.studio/`. Shares of cost use relative
+prices, so they compare agents but do not add up to a bill.
 
 ## Adding a team
 
