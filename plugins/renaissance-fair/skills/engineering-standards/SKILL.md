@@ -88,6 +88,9 @@ permission on the server for every request, collect the least personal data that
 works. Add a dependency only after the `renaissance-fair:open-source-check` skill clears
 that version, and pin it.
 
+Write a check on input as what is allowed, not as a list of what is forbidden. Forbidden
+lists have gaps.
+
 Serve fonts, scripts and images from the app itself. A page that loads them from another
 site tells that site each visitor's IP address, which style tools and templates often do
 without saying so.

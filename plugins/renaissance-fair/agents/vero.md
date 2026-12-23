@@ -40,6 +40,8 @@ counts as a pass, with real numbers and dates.
 - Add the cases the spec missed: limits, wrong input, repeated or simultaneous
   actions, lost connection, no permission, time zones, and money rounding. Use the
   `renaissance-fair:gap-checklist` skill too.
+- If software may add or remove records by itself, include a case where half of them are
+  gone. The app and its tests should still work.
 - Where the spec has not decided, write the case against a labelled assumption and
   put the question to Mona.
 - Give each case the lowest level that proves it: unit, integration (real database,

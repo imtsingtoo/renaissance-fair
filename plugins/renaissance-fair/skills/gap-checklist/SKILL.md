@@ -31,6 +31,9 @@ on this machine since, each marked with the job that should answer it.
   never collected.
 - Could a removal or a report be used to hide or hurt someone? Give it a limit and a way
   back.
+- If software accepts a page or a record as proof, could a stranger have written that part
+  of it, such as a comment?
+- Can one person use up a limit that everybody shares? Give urgent requests their own.
 - Who reads the contact address, and how often? Promise no reply time they cannot keep.
 - Could showing an address, a place or a name endanger someone, even if it is public
   elsewhere?
@@ -55,6 +58,7 @@ on this machine since, each marked with the job that should answer it.
 - What would show that the app is reaching its goal? Keep a number only if you can name
   the decision it would change. Settle this before the privacy notice is written. "No
   cookies" does not mean that nobody is recognised.
+- When a number is low, can the owner tell whether few people came or the counting broke?
 - If the app links to other people's pages, are they still theirs? A page can load and
   belong to someone else by now.
 
