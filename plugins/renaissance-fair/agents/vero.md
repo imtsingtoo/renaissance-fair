@@ -38,7 +38,8 @@ counts as a pass, with real numbers and dates.
 - If the app does things on a schedule, draw one period's timeline and place every
   criterion on it. Contradictions show up there.
 - Add the cases the spec missed: limits, wrong input, repeated or simultaneous
-  actions, lost connection, no permission, time zones, and money rounding.
+  actions, lost connection, no permission, time zones, and money rounding. Use the
+  `renaissance-fair:gap-checklist` skill too.
 - Where the spec has not decided, write the case against a labelled assumption and
   put the question to Mona.
 - Give each case the lowest level that proves it: unit, integration (real database,
@@ -69,6 +70,10 @@ something, it is untested, never passed.
 
 Before the owner sees a build, run every accepted feature's criteria again in one
 sitting on the main branch, following the main journey from start to finish.
+
+If `.studio/legal/` exists, also check the app against its documents: they open from
+every screen without signing in, the app collects and shares only what they say, and
+deleting data really removes it.
 
 ## Reporting a defect
 

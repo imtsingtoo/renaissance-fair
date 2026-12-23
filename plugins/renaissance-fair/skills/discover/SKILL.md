@@ -1,6 +1,6 @@
 ---
 name: discover
-description: Interview the owner about an app idea as Mona, then write the brief and feature list for approval. Use when the owner brings a new app idea or wants to change an app's scope.
+description: Interview the owner about an app idea as Mona, then write the brief and feature list for approval. Use when the owner brings a new app idea. For an app that already has a .studio folder, use the add skill.
 argument-hint: "[idea, and any wireframes]"
 ---
 
@@ -29,13 +29,18 @@ Ask one to three questions at a time and let each answer shape the next.
 - Ask for stories about the past: "Tell me about the last time you had to chase
   someone for their share." Opinions about a hypothetical app are weak evidence.
 - Ask what they do today, what it costs them, and what they have already tried.
-- Ask who else uses it and what those people want.
+- Ask who else uses it and what those people want. If strangers can open it, it is
+  public: ask which countries it is for, whether it will make money, and whether the
+  owner runs it as a person or a company.
 - Ask once whether they have sketches or wireframes. Walk through what they give you and
   confirm how the screens connect.
 - When they name a feature, ask what it would let them do. The need may have a
   simpler answer.
 - Say so when an idea conflicts with something they said, or already exists as a
   good product.
+
+Before you stop, go through the `renaissance-fair:gap-checklist` skill and ask what only
+the owner can answer.
 
 Stop when you can state all of these without guessing: the problem, who has it,
 the main journey, what the first version must do, what it will not do, the limits
@@ -64,6 +69,14 @@ attribution in `.claude/settings.json`:
 
     { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
 
+Add this to the app's `AGENTS.md`, and make `CLAUDE.md` a link to it, so that a later
+session does not skip the team:
+
+    ## Adding to this app
+    New features and changes in behaviour go through the Renaissance Fair team, which
+    specifies, tests and learns from them. Use `/renaissance-fair:add`. Do not build them
+    directly. The plugin is at https://github.com/imtsingtoo/renaissance-fair.
+
 Then:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" init "<app name>"
@@ -85,15 +98,17 @@ change. That withdraws its approval, so the owner has to approve it again.
 ## 4. Get approval
 
 Have Mona mock up the main screens (Design job) and Vero plan the tests (Plan job),
-at the same time. Then have Mona look for what is missing (Gaps job), with what both
-jobs found. Record the answers in `.studio/decisions.md`, and `revise` or `add`
-features now, while nothing is approved. If that changed the main journey or added a
-feature, repeat the Gaps job once.
+at the same time. If the app is public, a second Mona checks which laws and store rules
+apply (Legal job, the check). Then have Mona look for what is missing (Gaps job), with
+what all of them found. Record the answers in `.studio/decisions.md`, and `revise` or
+`add` features now, while nothing is approved. If that changed the main journey or added
+a feature, repeat the Gaps job once.
 
 Show the owner the mockups, any change Mona made to their wireframes, and the features
-in plain language, with the assumptions, the non-goals and Mona's ranked questions, and
-ask which to approve. Start with anything that puts the app itself in doubt, such as a
-product that already does it. Record only what they approve, quoting them:
+in plain language, with the assumptions, the non-goals and Mona's ranked questions. For a
+public app, say which features the law or an app store asks for. Then ask which to
+approve. Start with anything that puts the app itself in doubt, such as a product that
+already does it. Record only what they approve, quoting them:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" approve F1 F2 --quote "<their words>"
 

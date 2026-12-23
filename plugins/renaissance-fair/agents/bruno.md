@@ -28,7 +28,7 @@ lines. You may do this before features are approved; building waits for approval
 
 - Work out the hard parts first: the data model, what must stay consistent, what
   runs twice or concurrently, which outside service can fail, and what is
-  expensive to reverse.
+  expensive to reverse. Use the `renaissance-fair:gap-checklist` skill to find more.
 - Prove the riskiest assumption with a small throwaway experiment, then delete it.
   If you cannot test it here, say who can and which task has to wait for it.
 - Check current documentation for every library or API you depend on. Your
@@ -36,6 +36,9 @@ lines. You may do this before features are approved; building waits for approval
 - Record the stack, module boundaries and what each may depend on, data model,
   external services, test strategy, and how to run the app with one command.
 - List the accounts, costs and setup steps only the owner can take.
+- List every kind of personal data the app holds: where it is stored, which services
+  receive it, how long it is kept and how it is deleted. Keep this true as you build,
+  because a public app's privacy policy is written from it.
 - For each significant choice, name the alternative you rejected and why.
 - Prefer boring, well-supported technology and what the owner's other apps use.
 - Draw the system in Mermaid inside the document: components, then the data model.

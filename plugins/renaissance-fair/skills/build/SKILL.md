@@ -109,12 +109,15 @@ notes are its handover.
 Product questions from Bruno and Vero go to Mona. If the answer is `NEEDS OWNER`,
 block that feature with the question as the reason and carry on with the others.
 
+If the owner asks for something new while you build, run the `renaissance-fair:add` skill
+for it and let the rest of the build continue.
+
 ## What needs the owner
 
 | Decide without asking | Wait for the owner |
 | --- | --- |
 | Architecture, libraries, design details | Any new feature, or a change to approved behaviour |
-| Branches, commits, pushes, pull requests | Deploying, publishing, or making a repository public |
+| Branches, commits, pushes, pull requests | Deploying, publishing, or making a repository public. Say first if the legal documents are not ready |
 | Merging a pull request that passed step 6 | Spending money or creating paid accounts |
 | Bug fixes and refactoring inside approved scope | Messages to real people, public issues, and real personal data |
 
@@ -122,17 +125,22 @@ If the owner or the repository sets a stricter rule, follow that.
 
 ## Stop
 
-Stop when nothing is left to build. Have Vero run the Regression job, and fix what
-it finds. If Mona has not researched since the last accepted feature, run the
-Research job once and record the proposals. Then,
-without asking the owner, start `renaissance-fair:luca`, and when Luca is done,
-`renaissance-fair:leon` (Distil job). Commit `.studio/`, then report:
+Stop when nothing is left to build. If the app is public, have Mona write its legal
+documents (Legal job, the drafts) from the finished app, checking the law first if
+`.studio/legal/review.md` is missing. Have Vero run the Regression job, and fix what it
+finds. If Mona has not researched since the last accepted feature, run the Research job
+once and record the proposals. Then, without asking the owner, start
+`renaissance-fair:luca`, and when Luca is done, `renaissance-fair:leon` (Distil job).
+Commit `.studio/`, then report:
 
 - how to run the app, and what was accepted
 - what is blocked, with the one question that would unblock each
 - Mona's proposals, for the owner to approve or reject
 - anything not tested
+- for a public app, whether it is ready to publish, and what the owner or a lawyer still
+  has to settle
 - where the tokens went, from Luca: the total, the largest share, and what to change
+- what the owner had to raise that the team missed, and what it will look for from now on
 - what Leon learned, and any rule from `.studio/lessons.md` worth adding to the team's
   own instructions
 

@@ -4,7 +4,7 @@ A team of agents that takes an app idea from interview to working software.
 
 | Agent | Role |
 | --- | --- |
-| **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens from your wireframes or from scratch, looks for gaps in the features, researches what is next. |
+| **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens from your wireframes or from scratch, looks for gaps in the features, drafts the legal documents a public app needs, researches what is next. |
 | **Bruno** | Developer. Designs the architecture and builds approved features on branches, with tests and pull requests. Several copies can work side by side. |
 | **Vero** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
 | **Luca** | Observer. Watches the others from outside, never joins in, and reports where the tokens went and why. |
@@ -13,15 +13,15 @@ A team of agents that takes an app idea from interview to working software.
 ```mermaid
 flowchart TD
   You([Your idea and any wireframes]) --> Interview[Mona interviews you] --> Spec[Mona writes the features]
-  Spec --> Screens[Mona mocks up the screens] & Plan[Vero plans the tests]
-  Screens & Plan --> Gaps{Mona checks for gaps}
+  Spec --> Screens[Mona mocks up the screens] & Plan[Vero plans the tests] & Law[Public app: Mona checks the law]
+  Screens & Plan & Law --> Gaps{Mona checks for gaps}
   Gaps -- found some --> Spec
   Gaps -- none left --> Gate{You approve}
   Gate --> Arch[Bruno designs] --> Board[Board: tasks that can run together] --> Build[Bruno builds] --> Review[Fresh review] --> Accept{Vero tests}
   Accept -- fails --> Build
   Accept -- passes --> More{Approved work left?}
   More -- yes --> Board
-  More -- no --> Luca[Luca reports tokens] --> Leon[(Leon distils concepts)] --> Propose[Mona proposes what is next] --> Gate
+  More -- no --> Docs[Public app: Mona drafts terms and privacy] --> Luca[Luca reports tokens] --> Leon[(Leon distils concepts)] --> Propose[Mona proposes what is next] --> Gate
 ```
 
 ## Install
@@ -42,11 +42,19 @@ Open a folder for the app and run:
 
 1. `/renaissance-fair:discover <your idea>` to be interviewed and approve the features.
 2. `/renaissance-fair:build` to have it built. Run it again to resume.
-3. `backlog browser` to watch the kanban board.
+3. `/renaissance-fair:add <what you want>` to add or change something later. It goes through
+   the whole team, and the team works out whether it should have thought of it first.
+4. `backlog browser` to watch the kanban board.
 
 **Wireframes:** give Mona photos of sketches, screenshots, PDFs or a Figma link during
 `discover`, or put the files in the app's `.studio/wireframes/` first. The mockups follow
 your screens and layout, and Mona tells you about anything that had to change.
+
+**Public apps:** if strangers can use the app, Mona finds which laws and app store rules
+apply before you approve the features, then drafts the terms, privacy policy and anything
+else it needs once it is built. For an app you already have, ask for "Mona's legal check".
+These are researched drafts, not legal advice: have a lawyer read them before you rely on
+them.
 
 ## What each app keeps
 
@@ -60,6 +68,7 @@ your screens and layout, and Mona tells you about anything that had to change.
 | `lessons.md` | what Leon already knew, and what this app taught. These stay with the app |
 | `usage.md` | where the tokens went, from Luca |
 | `wireframes/` | your own drawings, kept unchanged |
+| `legal/` | for a public app: which rules apply, with sources, and the drafted documents |
 | `mockups/` | screens as HTML, the journey, design tokens and components |
 | `test-plan.md` | test cases for every criterion, written before the code |
 
@@ -73,6 +82,14 @@ the whole order before anything is approved.
 a recorded approval, to accept one without evidence for every criterion, or to
 continue one whose scope changed after approval. It records approvals but cannot
 prove who gave them, so the quotes are there for you to check.
+
+## How the team learns
+
+When you ask for something the team missed, Mona turns it into a question for every later
+app, such as "how does someone ask to be added?". New questions are kept in the plugin's data
+folder on your machine and used from the next run. The ones that prove useful move into
+[`gap-checklist`](plugins/renaissance-fair/skills/gap-checklist/SKILL.md), so that every
+copy of the plugin has them.
 
 ## Where the tokens go
 
