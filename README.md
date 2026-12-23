@@ -84,3 +84,7 @@ Create `plugins/<team>/` with a `.claude-plugin/plugin.json`, then list it in
 - [frontend-design](https://github.com/anthropics/claude-plugins-official) by Anthropic, Apache 2.0, installed at a pinned commit.
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery, MIT, installed at a pinned commit.
 - `skills/webapp-testing` is copied from [anthropics/skills](https://github.com/anthropics/skills), Apache 2.0.
+
+## License
+
+[MIT](LICENSE), except `skills/webapp-testing`, which keeps its own Apache 2.0 license.
