@@ -11,3 +11,5 @@
 - Never commit personal notes, secrets or an app's `.studio/` folder here.
 - Commit under the owner's git identity, with no co-author or "generated with" lines.
 - `skills/webapp-testing` is third-party. Replace it from upstream; do not edit it.
+- Name agents after Italian Renaissance figures who fit the role, in one short word: Leon
+  (Leonardo), Mona (his sitter), Bruno (Brunelleschi), Vero (Verrocchio, his teacher).

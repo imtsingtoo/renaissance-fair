@@ -8,12 +8,12 @@ Personal agent teams, one plugin per team.
 | --- | --- |
 | **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens, researches what is next. |
 | **Bruno** | Developer. Designs the architecture and builds approved features on branches, with tests and pull requests. Several copies can work side by side. |
-| **Vera** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
+| **Vero** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
 
 ```mermaid
 flowchart LR
   You -- idea --> Interview[Mona interviews] --> Spec --> Gate{You approve}
-  Gate --> Arch[Bruno designs] --> Board[Board: tasks that can run together] --> Build[Bruno builds] --> Review[Fresh review] --> Accept[Vera tests]
+  Gate --> Arch[Bruno designs] --> Board[Board: tasks that can run together] --> Build[Bruno builds] --> Review[Fresh review] --> Accept[Vero tests]
   Accept -- fails --> Build
   Accept -- passes --> Merge --> More{Approved work left?}
   More -- yes --> Board

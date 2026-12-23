@@ -1,12 +1,12 @@
 ---
 name: build
-description: Build an app's approved features with Mona, Bruno and Vera, unattended, until everything approved is accepted. Use after discovery, or to resume a build.
+description: Build an app's approved features with Mona, Bruno and Vero, unattended, until everything approved is accepted. Use after discovery, or to resume a build.
 ---
 
 # Build
 
 You are the lead. You pass work between `app-studio:mona` (UX/PM),
-`app-studio:bruno` (developer) and `app-studio:vera` (QA), record results, and
+`app-studio:bruno` (developer) and `app-studio:vero` (QA), record results, and
 keep going without the owner. You do not write application code.
 
 State lives in git, so a build can stop at any point and be resumed by running
@@ -42,7 +42,7 @@ If `.studio/architecture.md` is missing, or newly approved features do not fit i
 
 For each approved feature:
 
-1. Vera writes its test plan (Plan job). Send criteria Vera rejects to Mona. A
+1. Vero writes its test plan (Plan job). Send criteria Vero rejects to Mona. A
    changed criterion is a scope change, so it goes to the owner through
    `STUDIO revise`; build the other features meanwhile.
 2. Split the feature into tasks with Bruno. A task is one pull request. A small
@@ -59,7 +59,7 @@ For each approved feature:
 3. Put shared pieces (schema, components, configuration) in early tasks of their
    own. That is what lets the rest run side by side.
 
-Mona's design work and Vera's planning get tasks too, assigned to `@mona` and `@vera`.
+Mona's design work and Vero's planning get tasks too, assigned to `@mona` and `@vero`.
 
 ## Work loop
 
@@ -72,22 +72,22 @@ Repeat until `STUDIO next` finds nothing.
 3. **Review.** Move the task to Review. A fresh `general-purpose` agent gets only
    the diff, the criteria and the `app-studio:engineering-standards` skill, and
    looks for defects. Whoever wrote the code does not review it.
-4. **Test.** Move it to Testing. Vera tests the running branch (Test job).
+4. **Test.** Move it to Testing. Vero tests the running branch (Test job).
 5. **Fix.** Send findings to Bruno (Fix job), then repeat the steps that failed.
    After three rounds, move the task to Blocked, run
    `STUDIO block <feature> --reason "..."`, and carry on with the others.
-6. **Merge.** When review is clean, CI is green and Vera passed it, merge the pull
+6. **Merge.** When review is clean, CI is green and Vero passed it, merge the pull
    requests one at a time. Update the remaining branches and rerun their tests
    after each merge. Move the task to Done.
-7. **Accept.** When a feature's last task is merged, Vera tests the feature on the
-   main branch. Record what Vera saw for each criterion with
+7. **Accept.** When a feature's last task is merged, Vero tests the feature on the
+   main branch. Record what Vero saw for each criterion with
    `STUDIO verify F3.1 pass --evidence "..."`, then run `STUDIO accept F3`. A
    failure becomes a new task.
 8. **Learn.** Add the lessons agents reported to `.studio/lessons.md`. Tell every
    agent you start after that to read it.
 
 While Bruno builds, Mona can design the next feature or do research (at most once
-every three features), and Vera can plan tests. Hold research results until the
+every three features), and Vero can plan tests. Hold research results until the
 current merge is done, then record them with `STUDIO add --source mona`.
 
 Pass file paths and task ids between agents in place of retelling their contents,
@@ -96,7 +96,7 @@ notes are its handover.
 
 ## Questions
 
-Product questions from Bruno and Vera go to Mona. If the answer is `NEEDS OWNER`,
+Product questions from Bruno and Vero go to Mona. If the answer is `NEEDS OWNER`,
 block that feature with the question as the reason and carry on with the others.
 
 ## What needs the owner
@@ -112,7 +112,7 @@ If the owner or the repository sets a stricter rule, follow that.
 
 ## Stop
 
-Stop when nothing is left to build. Have Vera run the Regression job, and fix what
+Stop when nothing is left to build. Have Vero run the Regression job, and fix what
 it finds. If Mona has not researched since the last accepted feature, run the
 Research job once and record the proposals. Run the Save part of the
 `app-studio:leon` skill. Then report:
