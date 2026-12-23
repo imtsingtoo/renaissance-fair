@@ -59,9 +59,12 @@ codes. Use one word for one thing throughout the app.
 
 ## Checking a build
 
-Look at it at 375, 768 and 1280 pixels wide, with the keyboard only, and in dark
-mode if it is supported. Run an automated accessibility check, then remember it
-catches only some of the problems.
+Look at it, with its real text, at 375, 768 and 1280 pixels wide, with the keyboard only,
+and in dark mode if it is supported. Run an automated accessibility check, then remember
+it catches only some of the problems.
+
+A mockup or diagram loads nothing from other sites, fonts included. Use system fonts or
+files kept beside it.
 
 ## Sources
 

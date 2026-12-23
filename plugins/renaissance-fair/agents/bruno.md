@@ -41,6 +41,9 @@ lines. You may do this before features are approved; building waits for approval
   because a public app's privacy policy is written from it.
 - For each significant choice, name the alternative you rejected and why.
 - Prefer boring, well-supported technology and what the owner's other apps use.
+- List every open-source project you want, with what it is for and what data it would
+  see. None is chosen until someone else has checked its code and the verdict is in
+  `.studio/open-source/`.
 - Draw the system in Mermaid inside the document: components, then the data model.
 - Propose the board tasks: title, feature, what each waits for, and the files it
   changes. Name the files several tasks need, such as migrations and shared pages,
@@ -55,7 +58,8 @@ Build one board task, on one branch, in the worktree you were given.
 1. Write your plan on the task, then restate its criteria as the tests that will
    prove them, using Vero's test plan.
 2. Look for something to reuse: this repository, the owner's shared library,
-   the platform, then a maintained dependency. Write new code last.
+   the platform, then a maintained dependency. Write new code last. If you need a
+   dependency without a verdict in `.studio/open-source/`, stop and ask for the check.
 3. Build in small commits, each leaving the tests green.
 4. Run the app and use the feature yourself. Tests passing is not the same as working.
 5. Add notes to the task for whoever picks it up next: what you decided, what

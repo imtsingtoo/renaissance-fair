@@ -17,7 +17,7 @@ flowchart TD
   Screens & Plan & Law --> Gaps{Mona checks for gaps}
   Gaps -- found some --> Spec
   Gaps -- none left --> Gate{You approve}
-  Gate --> Arch[Bruno designs] --> Board[Board: tasks that can run together] --> Build[Bruno builds] --> Review[Fresh review] --> Accept{Vero tests}
+  Gate --> Arch[Bruno designs] --> Open[Outside code is checked] --> Board[Board: tasks that can run together] --> Build[Bruno builds] --> Review[Fresh review] --> Accept{Vero tests}
   Accept -- fails --> Build
   Accept -- passes --> More{Approved work left?}
   More -- yes --> Board
@@ -27,7 +27,7 @@ flowchart TD
 ## Install
 
 ```bash
-npm i -g backlog.md
+npm i -g backlog.md@2.0.5
 claude plugin marketplace add imtsingtoo/renaissance-fair
 claude plugin install renaissance-fair@tsing-agents
 ```
@@ -50,6 +50,11 @@ Open a folder for the app and run:
 `discover`, or put the files in the app's `.studio/wireframes/` first. The mockups follow
 your screens and layout, and Mona tells you about anything that had to change.
 
+**Open source:** before the team relies on an outside project, a separate agent goes
+through its code, tests its claims, and checks what it stores and sends. One that keeps or
+shares sensitive information the app does not need is not used. The team's own outside
+tools were checked the same way: [what we found](open-source.md).
+
 **Public apps:** if strangers can use the app, Mona finds which laws and app store rules
 apply before you approve the features, then drafts the terms, privacy policy and anything
 else it needs once it is built. For an app you already have, ask for "Mona's legal check".
@@ -69,6 +74,7 @@ them.
 | `usage.md` | where the tokens went, from Luca |
 | `wireframes/` | your own drawings, kept unchanged |
 | `legal/` | for a public app: which rules apply, with sources, and the drafted documents |
+| `open-source/` | for each outside project: what its code really does, and the verdict |
 | `mockups/` | screens as HTML, the journey, design tokens and components |
 | `test-plan.md` | test cases for every criterion, written before the code |
 

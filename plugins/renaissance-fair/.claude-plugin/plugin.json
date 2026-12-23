@@ -1,6 +1,6 @@
 {
   "name": "renaissance-fair",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Mona (UX/PM), Bruno (developer) and Vero (QA) take an app idea from interview to working software",
   "author": { "name": "tsing" },
   "dependencies": ["frontend-design", "diagram-design"],

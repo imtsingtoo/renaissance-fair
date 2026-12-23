@@ -85,13 +85,19 @@ A little duplication is cheaper than the wrong shared abstraction.
 
 Secrets stay in the environment. Parameterise queries, escape output, check
 permission on the server for every request, collect the least personal data that
-works, and check that a new dependency is maintained before adding it.
+works. Add a dependency only after the `renaissance-fair:open-source-check` skill clears
+that version, and pin it.
+
+Serve fonts, scripts and images from the app itself. A page that loads them from another
+site tells that site each visitor's IP address, which style tools and templates often do
+without saying so.
 
 ## Reviewing
 
 Review in this order: does the design fit, does it do what the criteria say, is
 anything more complex than it needs to be, would the tests catch a break, are the
-names clear. Report real problems with a file, a line and a consequence. Label
+names clear. A new or upgraded dependency without a verdict in `.studio/open-source/` is
+a defect. Report real problems with a file, a line and a consequence. Label
 matters of taste as optional.
 
 ## Sources

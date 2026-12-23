@@ -40,12 +40,15 @@ cannot confirm a rule, say so. Never cite a law from memory.
 | is in an app store | the store's own rules, and state laws on age signals, which are new and disputed in court | [Apple](https://developer.apple.com/app-store/review/guidelines/), [Google Play](https://support.google.com/googleplay/android-developer/answer/10144311) |
 | has accounts | deleting the account and its data, from inside the app and from the web | [Apple 5.1.1](https://developer.apple.com/app-store/review/guidelines/), [Google Play](https://support.google.com/googleplay/android-developer/answer/13327111) |
 | lets people post | content rules, reporting, blocking, a registered copyright agent, and removing intimate images within 48 hours | [DMCA agent](https://copyright.gov/dmca-directory/faq.html), [Take It Down Act](https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act) |
-| publishes facts about real people or organisations | defamation: a source for every claim, and a quick way to correct or remove it. Treat text AI wrote for the app as the owner's own words | [EFF on defamation](https://www.eff.org/issues/bloggers/legal/liability/defamation) |
+| publishes facts about real people or organisations | defamation: a source for every claim, and a quick way to correct or remove it. Treat text AI wrote for the app as the owner's own words. Check the law where those people live: in some countries it is a crime, and truth alone is no defence | [EFF on defamation](https://www.eff.org/issues/bloggers/legal/liability/defamation), [an example outside the US](https://www.recordinglaw.com/world-laws/world-defamation-laws/philippines-defamation-laws/) |
+| collects data from other websites | those sites' terms and robots.txt, and privacy law where the people live. Public data can still be protected | the sites themselves, [an example](https://www.bakermckenzie.com/en/insights/philippines-npc-tightens-rules-on-data-scraping) |
+| publishes text or images made by AI | whether readers must be told, and that the owner may not hold copyright in them | [EU AI Act article 50](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force), [US Copyright Office](https://copyright.gov/newsnet/2025/1060.html) |
+| names charities, or helps people give to them | rules for fundraising platforms, and consent to use their names | [Cal. Gov. Code 12599.9](https://california.public.law/codes/government_code_section_12599.9) |
 | shows text, images, logos, fonts, code or data made by others | permission or a licence for each, and the credit it asks for | the licence itself, and the source site's terms |
 | takes money | clear prices and a refund policy. For subscriptions, consent before charging and cancelling online | [Cal. Bus. & Prof. Code 17602](https://california.public.law/codes/business_and_professions_code_section_17602) |
 | sends promotional email | an opt-out and a postal address in every message | [FTC on CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) |
 | sends personal data to an AI service | saying so, and asking first | [Apple 5.1.2](https://developer.apple.com/app-store/review/guidelines/) |
-| is open to the public | access for disabled people, through the UX standards | [ADA web guidance](https://www.ada.gov/resources/web-guidance) |
+| is open to the public | access for disabled people, through the UX standards. Whether its name is someone's trade mark, before a domain is bought | [ADA web guidance](https://www.ada.gov/resources/web-guidance), [USPTO on searching](https://www.uspto.gov/trademarks/basics/why-search-similar-trademarks) |
 
 Say **see a lawyer before launch**, at the top of the review, if the app involves
 children, health, money held for others, immigration or legal help, precise location,
@@ -75,6 +78,8 @@ Rules for every document:
 - Never invent a company name, address, registration or law. Mark what only the owner
   can supply as `[OWNER: legal name]`, and choices for a lawyer as `[LAWYER: ...]` with
   the options. Arbitration, liability limits and governing law are lawyer choices.
+- Search the text already in the app for anything these documents contradict, such as "we
+  keep nothing about you" or a promised reply time, and fix whichever is wrong.
 - Do not claim to be "compliant", "secure" or "certified".
 - Keep earlier versions. Changing how existing data is used needs people's agreement,
   not only a new policy.
@@ -92,12 +97,20 @@ The app is **not ready to publish** while any of these is true:
 - a row is still unsure, or an `[OWNER: ...]` or `[LAWYER: ...]` mark remains, unless the
   owner has said to go ahead anyway and that is in `.studio/decisions.md`
 - Vero has not checked that the pages open from every screen without signing in, that
-  the app does what they say, and that deletion really deletes
+  the app does what they say, and that deletion also reaches raw files, caches and logs
 
-Tell the owner about protection that is not a document, too: running the app as an
-individual [leaves personal assets exposed](https://www.sba.gov/business-guide/launch-your-business/choose-business-structure),
-which a company or insurance can reduce, and a home address on a public page is
-permanent. Those are the owner's decisions.
+Raise protection that is not a document while there is still time to use it. These are
+the owner's decisions:
+
+- **Who stands behind the app.** Running it as an individual
+  [leaves personal assets exposed](https://www.sba.gov/business-guide/launch-your-business/choose-business-structure).
+  A company can reduce that, but may not cover what the owner personally wrote or did. If
+  several apps share one name, settle which person or company answers for each.
+- **Who owns what.** Compare the copyright name in the licence with the owner of the
+  repository, the domain and the store account before planning a transfer.
+- **Insurance.** Ask before the first publication, and ask whether a policy leaves out
+  anything published before it started.
+- **Address.** A home address on a public page is permanent.
 
 Repeat the check when the app starts to collect, publish, charge for or send something
 new, or opens in another country.

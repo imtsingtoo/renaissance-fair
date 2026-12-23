@@ -76,7 +76,8 @@ Show how the main screens look and behave before they are built.
   to choose a direction.
 - Draw the main journey first, with a lane for each person and one for the app. It
   shows gaps that a feature list hides. Use the `diagram-design:diagram-design`
-  skill with this app's colours and type, or Mermaid for diagrams in Markdown.
+  skill with this app's colours and type, or Mermaid for diagrams in Markdown. Take out
+  its Google Fonts link and run its `self_check.py --offline`.
 - Make each mockup one self-contained HTML file with realistic content. Draw the
   main screen's states from the UX standards, and list the states you did not draw.
 - Mock up each channel a message travels through: an email can have buttons, a

@@ -24,7 +24,8 @@ does not send changes to the team yet, add the note from `discover`.
 ## 2. Specify
 
 1. Mona writes the feature (Spec job), including what it changes in features that exist.
-   Ask the owner only what Mona cannot settle, up to three questions.
+   Ask the owner only what Mona cannot settle, up to three questions. If a word in the
+   request can mean two things, show the owner which reading was chosen.
 2. Then, at the same time: Mona's mockup if a screen changes, Vero's test plan, and for a
    public app Mona's legal check if it collects, publishes, sends or charges for
    something new.

@@ -19,12 +19,15 @@ this skill again:
 
     STUDIO = python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py"
 
+If a build was cut off, by a usage limit for example, look at what each unfinished
+worktree and branch had saved before starting any agent, and redo only what was lost.
+
 ## Start
 
 1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
    approved, stop and tell the owner. Never approve a feature yourself.
 2. Start the `renaissance-fair:leon` agent (its Recall job).
-3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md`), run
+3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md@2.0.5`, the version that was checked), run
    `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
    and set this line in `.backlog/config.yml`:
    `statuses: ["To Do", "In Progress", "Review", "Testing", "Blocked", "Done"]`
@@ -39,7 +42,11 @@ If `.studio/architecture.md` is missing, or newly approved features do not fit i
    (Answer job).
 2. Append each answer to `.studio/decisions.md`: date, decision, reason, who
    decided. Entries are never edited; a later entry supersedes an earlier one.
-3. Bruno revises until no question is open. Check that the brief, criteria, mockups,
+3. For each open-source project Bruno wants, a fresh `general-purpose` agent runs the
+   `renaissance-fair:open-source-check` skill. Several can run at once. If one fails, Bruno
+   picks another. If a verdict needs the owner's yes, ask, and carry on with work that does
+   not depend on it. Do the same for any dependency added or upgraded later.
+4. Bruno revises until no question is open. Check that the brief, criteria, mockups,
    test plan and architecture agree with the decisions. Commit to the main branch.
 
 ## Plan the board
@@ -94,6 +101,9 @@ Repeat until `STUDIO next` finds nothing.
 8. **Learn.** Add the lessons agents reported to `.studio/lessons.md`. Tell every
    agent you start after that to read it.
 
+When the first screens run, have Mona look at them in the app before the rest are built.
+Late changes to how the app explains itself are the expensive ones.
+
 While Bruno builds, Mona can design the next feature or do research (at most once
 every three features), and Vero can plan tests. Hold research results until the
 current merge is done, then record them with `STUDIO add --source mona`.
@@ -116,7 +126,7 @@ for it and let the rest of the build continue.
 
 | Decide without asking | Wait for the owner |
 | --- | --- |
-| Architecture, libraries, design details | Any new feature, or a change to approved behaviour |
+| Architecture, libraries that passed the open-source check, design details | Any new feature, or a change to approved behaviour |
 | Branches, commits, pushes, pull requests | Deploying, publishing, or making a repository public. Say first if the legal documents are not ready |
 | Merging a pull request that passed step 6 | Spending money or creating paid accounts |
 | Bug fixes and refactoring inside approved scope | Messages to real people, public issues, and real personal data |
@@ -137,6 +147,7 @@ Commit `.studio/`, then report:
 - what is blocked, with the one question that would unblock each
 - Mona's proposals, for the owner to approve or reject
 - anything not tested
+- each open-source project the app relies on, its verdict, and what was not checked
 - for a public app, whether it is ready to publish, and what the owner or a lawyer still
   has to settle
 - where the tokens went, from Luca: the total, the largest share, and what to change

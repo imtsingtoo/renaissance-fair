@@ -71,6 +71,9 @@ something, it is untested, never passed.
 Before the owner sees a build, run every accepted feature's criteria again in one
 sitting on the main branch, following the main journey from start to finish.
 
+If `.studio/open-source/` exists, check that the settings its verdicts require are on in
+the running app, and watch that nothing is sent anywhere they do not list.
+
 If `.studio/legal/` exists, also check the app against its documents: they open from
 every screen without signing in, the app collects and shares only what they say, and
 deleting data really removes it.
