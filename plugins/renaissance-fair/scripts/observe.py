@@ -53,9 +53,11 @@ def text_of(message):
 
 
 def token_kinds(usage):
+    kept_for_an_hour = (usage.get("cache_creation") or {}).get("ephemeral_1h_input_tokens", 0)
     return Counter(
         fresh=usage.get("input_tokens", 0),
-        cache_write=usage.get("cache_creation_input_tokens", 0),
+        cache_write=usage.get("cache_creation_input_tokens", 0) - kept_for_an_hour,
+        cache_write_hour=kept_for_an_hour,
         cache_read=usage.get("cache_read_input_tokens", 0),
         output=usage.get("output_tokens", 0),
     )

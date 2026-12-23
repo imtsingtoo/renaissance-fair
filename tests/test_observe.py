@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "plugins/app-studio/scripts"))
+sys.path.insert(0, str(ROOT / "plugins/renaissance-fair/scripts"))
 
 import observe  # noqa: E402
 import usage  # noqa: E402
@@ -39,6 +39,15 @@ class SummariseTest(unittest.TestCase):
         summary = observe.summarise(as_lines(replied("a"), replied("b", cache_read=300)))
         self.assertEqual(summary["tokens"], {"fresh": 2, "cache_read": 400, "output": 20})
         self.assertEqual(summary["largest_context"], 301)
+
+    def test_input_saved_for_an_hour_is_kept_apart(self):
+        kinds = observe.token_kinds(
+            {
+                "cache_creation_input_tokens": 50,
+                "cache_creation": {"ephemeral_1h_input_tokens": 40},
+            }
+        )
+        self.assertEqual((kinds["cache_write"], kinds["cache_write_hour"]), (10, 40))
 
     def test_a_reply_written_over_several_lines_is_counted_once(self):
         summary = observe.summarise(as_lines(replied("a", "Read"), replied("a", "Read", output=30)))
@@ -86,7 +95,7 @@ class RecordTest(unittest.TestCase):
             "session_id": "one",
             "cwd": str(self.app),
             "agent_id": "a1",
-            "agent_type": "app-studio:bruno",
+            "agent_type": "renaissance-fair:bruno",
             "last_assistant_message": "Built it.",
         }
         observe.record(event | changes, self.folder, NOW)
@@ -129,11 +138,21 @@ class ReportTest(unittest.TestCase):
     def test_agents_are_ranked_by_cost(self):
         text = usage.report(
             "app",
-            [self.observation("app-studio:vero", 10), self.observation("app-studio:bruno", 90)],
+            [
+                self.observation("renaissance-fair:vero", 10),
+                self.observation("renaissance-fair:bruno", 90),
+            ],
         )
         self.assertIn("| bruno | 1 | 1,090 | 90 | 83% |", text)
         self.assertIn("| vero | 1 | 1,010 | 10 | 17% |", text)
         self.assertLess(text.index("| bruno |"), text.index("| vero |"))
+
+    def test_a_cheaper_model_takes_a_smaller_share(self):
+        opus = self.observation("renaissance-fair:bruno", 90, model="claude-opus-5-5")
+        sonnet = self.observation("renaissance-fair:luca", 90, model="claude-sonnet-5-5")
+        text = usage.report("app", [opus, sonnet])
+        self.assertIn("| bruno | 1 | 1,090 | 90 | 67% |", text)
+        self.assertIn("| luca | 1 | 1,090 | 90 | 33% |", text)
 
     def test_features_and_jobs_are_shown(self):
         text = usage.report("app", [self.observation("lead", 1, job="Fix", feature="F2")])

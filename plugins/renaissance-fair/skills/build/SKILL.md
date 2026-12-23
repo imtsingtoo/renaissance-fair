@@ -5,9 +5,9 @@ description: Build an app's approved features with Mona, Bruno and Vero, unatten
 
 # Build
 
-You are the lead. You pass work between `app-studio:mona` (UX/PM),
-`app-studio:bruno` (developer) and `app-studio:vero` (QA), record results, and
-keep going without the owner. `app-studio:luca` observes and `app-studio:leon`
+You are the lead. You pass work between `renaissance-fair:mona` (UX/PM),
+`renaissance-fair:bruno` (developer) and `renaissance-fair:vero` (QA), record results, and
+keep going without the owner. `renaissance-fair:luca` observes and `renaissance-fair:leon`
 remembers: neither works on the app, and the work loop never waits for them. You do not write application code.
 
 State lives in git, so a build can stop at any point and be resumed by running
@@ -23,7 +23,7 @@ this skill again:
 
 1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
    approved, stop and tell the owner. Never approve a feature yourself.
-2. Start the `app-studio:leon` agent (its Recall job).
+2. Start the `renaissance-fair:leon` agent (its Recall job).
 3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md`), run
    `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
    and set this line in `.backlog/config.yml`:
@@ -78,7 +78,7 @@ Repeat until `STUDIO next` finds nothing.
 2. **Build.** Give each task to its own Bruno, in its own git worktree, at the same
    time. The assignee moves the task and writes its notes on the task's branch.
 3. **Review.** Move the task to Review. A fresh `general-purpose` agent gets only
-   the diff, the criteria and the `app-studio:engineering-standards` skill, and
+   the diff, the criteria and the `renaissance-fair:engineering-standards` skill, and
    looks for defects. Whoever wrote the code does not review it.
 4. **Test.** Move it to Testing. Vero tests the running branch (Test job).
 5. **Fix.** Send findings to Bruno (Fix job), then repeat the steps that failed.
@@ -125,8 +125,8 @@ If the owner or the repository sets a stricter rule, follow that.
 Stop when nothing is left to build. Have Vero run the Regression job, and fix what
 it finds. If Mona has not researched since the last accepted feature, run the
 Research job once and record the proposals. Then,
-without asking the owner, start `app-studio:luca`, and when Luca is done,
-`app-studio:leon` (Distil job). Commit `.studio/`, then report:
+without asking the owner, start `renaissance-fair:luca`, and when Luca is done,
+`renaissance-fair:leon` (Distil job). Commit `.studio/`, then report:
 
 - how to run the app, and what was accepted
 - what is blocked, with the one question that would unblock each

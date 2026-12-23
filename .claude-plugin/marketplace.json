@@ -4,8 +4,8 @@
   "owner": { "name": "tsing" },
   "plugins": [
     {
-      "name": "app-studio",
-      "source": "./plugins/app-studio",
+      "name": "renaissance-fair",
+      "source": "./plugins/renaissance-fair",
       "description": "Mona (UX/PM), Bruno (developer) and Vero (QA) take an app idea from interview to working software"
     },
     {

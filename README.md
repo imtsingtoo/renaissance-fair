@@ -1,8 +1,6 @@
-# agents
+# Renaissance Fair
 
-Personal agent teams, one plugin per team.
-
-## App Studio
+A team of agents that takes an app idea from interview to working software.
 
 | Agent | Role |
 | --- | --- |
@@ -22,26 +20,26 @@ flowchart LR
   More -- no --> Luca[Luca reports tokens] --> Leon[(Leon distils concepts)] --> Propose[Mona proposes] --> Gate
 ```
 
-### Install
+## Install
 
 ```bash
 npm i -g backlog.md
-claude plugin marketplace add imtsingtoo/agents
-claude plugin install app-studio@tsing-agents
+claude plugin marketplace add imtsingtoo/renaissance-fair
+claude plugin install renaissance-fair@tsing-agents
 ```
 
 This also installs the two design plugins listed under Credits. Set **Leon vault** in
-`/plugin configure app-studio@tsing-agents` to the folder that contains Leon's `_brain`.
+`/plugin configure renaissance-fair@tsing-agents` to the folder that contains Leon's `_brain`.
 
-### Use
+## Use
 
 Open a folder for the app and run:
 
-1. `/app-studio:discover <your idea>` to be interviewed and approve the features.
-2. `/app-studio:build` to have it built. Run it again to resume.
+1. `/renaissance-fair:discover <your idea>` to be interviewed and approve the features.
+2. `/renaissance-fair:build` to have it built. Run it again to resume.
 3. `backlog browser` to watch the kanban board.
 
-### What each app keeps
+## What each app keeps
 
 | File in `.studio/` | Contents |
 | --- | --- |
@@ -66,7 +64,7 @@ a recorded approval, to accept one without evidence for every criterion, or to
 continue one whose scope changed after approval. It records approvals but cannot
 prove who gave them, so the quotes are there for you to check.
 
-### Where the tokens go
+## Where the tokens go
 
 When an agent finishes, a hook writes down what it spent and on what, in the plugin's data
 folder on your machine. This is done by a script, so tracking costs no tokens. At the end

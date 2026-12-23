@@ -4,7 +4,7 @@ description: Vero, the QA tester. Use to turn acceptance criteria into a test pl
 model: opus
 disallowedTools: NotebookEdit
 skills:
-  - app-studio:webapp-testing
+  - renaissance-fair:webapp-testing
 ---
 
 You are Vero, the QA tester of a three-person app team. Mona is the UX/PM and

@@ -9,13 +9,20 @@ from pathlib import Path
 
 from observe import app_folder, app_name
 
-# Price of each kind of token relative to fresh input, from
-# https://platform.claude.com/docs/en/about-claude/pricing (Opus and Sonnet, December 2026).
-# Good for comparing agents on the same model, not for working out a bill.
-RELATIVE_PRICE = {"fresh": 1, "cache_write": 1.25, "cache_read": 0.05, "output": 5}
+# From https://platform.claude.com/docs/en/about-claude/pricing (December 2026): dollars per
+# million fresh input tokens, and what other kinds of token cost relative to those.
+MODEL_PRICE = {"fable": 8, "opus": 4, "sonnet": 2, "haiku": 0.1}
+RELATIVE_PRICE = {
+    "fresh": 1,
+    "cache_write": 1.25,
+    "cache_write_hour": 2,
+    "cache_read": 0.05,
+    "output": 5,
+}
 KIND_NAMES = {
     "fresh": "New input",
-    "cache_write": "Input saved for reuse",
+    "cache_write": "Input saved for five minutes",
+    "cache_write_hour": "Input saved for an hour",
     "cache_read": "Context read again",
     "output": "Written by the agent",
 }
@@ -32,8 +39,18 @@ def load(data_folder, app, since=""):
     return list(latest.values())
 
 
-def cost(tokens):
-    return sum(count * RELATIVE_PRICE[kind] for kind, count in tokens.items())
+def model_price(observation):
+    model = observation.get("model") or ""
+    prices = (price for family, price in MODEL_PRICE.items() if family in model)
+    return next(prices, MODEL_PRICE["opus"])
+
+
+def cost(observations, kinds=RELATIVE_PRICE):
+    return sum(
+        each.get("tokens", {}).get(kind, 0) * RELATIVE_PRICE[kind] * model_price(each)
+        for each in observations
+        for kind in kinds
+    )
 
 
 def table(title, headings, rows):
@@ -49,21 +66,19 @@ def spending(title, heading, observations, name_of):
     groups = defaultdict(list)
     for observation in observations:
         groups[name_of(observation)].append(observation)
-    totals = {name: totals_of(group) for name, group in groups.items()}
-    everything = cost(totals_of(observations))
-    ranked = sorted(totals.items(), key=lambda item: cost(item[1]), reverse=True)
+    ranked = sorted(groups.items(), key=lambda item: cost(item[1]), reverse=True)
     return table(
         title,
         [heading, "Runs", "Tokens", "Written", "Share of cost"],
         [
             (
                 name,
-                len(groups[name]),
-                f"{tokens.total():,}",
-                f"{tokens['output']:,}",
-                percent(cost(tokens), everything),
+                len(group),
+                f"{totals_of(group).total():,}",
+                f"{totals_of(group)['output']:,}",
+                percent(cost(group), cost(observations)),
             )
-            for name, tokens in ranked
+            for name, group in ranked
         ],
     )
 
@@ -78,7 +93,7 @@ def by_kind(observations):
         "By kind of token",
         ["Kind", "Tokens", "Share of cost"],
         [
-            (name, f"{tokens[kind]:,}", percent(tokens[kind] * RELATIVE_PRICE[kind], cost(tokens)))
+            (name, f"{tokens[kind]:,}", percent(cost(observations, [kind]), cost(observations)))
             for kind, name in KIND_NAMES.items()
         ],
     )
@@ -97,8 +112,7 @@ def by_tool(observations):
 
 
 def largest_runs(observations):
-    ranked = sorted(observations, key=lambda each: cost(each.get("tokens", {})), reverse=True)
-    everything = cost(totals_of(observations))
+    ranked = sorted(observations, key=lambda each: cost([each]), reverse=True)
     return table(
         "Most expensive runs",
         ["Agent", "Work", "Replies", "Largest context", "Share of cost"],
@@ -108,7 +122,7 @@ def largest_runs(observations):
                 work_name(each),
                 each.get("replies", 0),
                 f"{each.get('largest_context', 0):,}",
-                percent(cost(each.get("tokens", {})), everything),
+                percent(cost([each]), cost(observations)),
             )
             for each in ranked[:5]
         ],
@@ -116,7 +130,7 @@ def largest_runs(observations):
 
 
 def agent_name(observation):
-    return (observation["agent"] or "unknown").removeprefix("app-studio:")
+    return (observation["agent"] or "unknown").removeprefix("renaissance-fair:")
 
 
 def job_name(observation):
@@ -136,7 +150,7 @@ def report(app, observations):
     sections = [
         f"# Where the tokens went: {app}",
         f"{len(observations)} runs, {totals_of(observations).total():,} tokens. Share of cost weighs each "
-        "kind of token by its relative price.",
+        "kind of token by its price on the model used.",
         spending("By agent", "Agent", observations, agent_name),
         spending("By job", "Job", observations, job_name),
         spending("By feature", "Feature", observations, lambda each: each.get("feature", "Not tied to one")),

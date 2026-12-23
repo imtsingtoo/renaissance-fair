@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "plugins/app-studio/scripts"))
+sys.path.insert(0, str(ROOT / "plugins/renaissance-fair/scripts"))
 
 import studio  # noqa: E402
 

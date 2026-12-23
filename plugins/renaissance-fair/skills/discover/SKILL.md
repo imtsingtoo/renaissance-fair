@@ -13,7 +13,7 @@ Idea: $ARGUMENTS
 
 ## 1. Prepare
 
-Start the `app-studio:leon` agent (its Recall job), holding its result until the
+Start the `renaissance-fair:leon` agent (its Recall job), holding its result until the
 repository exists. Read what the owner has already written about the idea:
 `.studio/` and their idea notes. Never ask what the notes already answer.
 
@@ -41,11 +41,11 @@ in the brief.
 ## Dry run
 
 If the owner wants to see the plan without building, run steps 3 and 4 and the
-Architecture and Plan the board parts of `app-studio:build` with no repository on
+Architecture and Plan the board parts of `renaissance-fair:build` with no repository on
 GitHub. Leave every feature `proposed`: never write an approval the owner did not
 give. `studio.py preview` shows how the board would run. Run
-`app-studio:leon` (Recall) first, and finish as a build does, with `app-studio:luca`
-and then `app-studio:leon` (Distil). Report the artifacts, the questions only the owner
+`renaissance-fair:leon` (Recall) first, and finish as a build does, with `renaissance-fair:luca`
+and then `renaissance-fair:leon` (Distil). Report the artifacts, the questions only the owner
 can answer, where the tokens went, and what Leon learned.
 
 ## 3. Write the spec
@@ -61,7 +61,7 @@ Then:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" init "<app name>"
 
-Give the `app-studio:mona` agent the interview notes in full (its Spec job). Start every
+Give the `renaissance-fair:mona` agent the interview notes in full (its Spec job). Start every
 agent's instructions with a label such as `[Spec]` or `[Design F2]`, so that Luca can tell
 what its tokens were for. Check
 what it returns against what the owner said, save its brief as `.studio/brief.md`
@@ -89,5 +89,5 @@ anything that puts the app itself in doubt, such as a product that already does 
 
 Silence, enthusiasm or a past approval of something else is not approval.
 
-Give any correction or preference the owner stated to `app-studio:leon` (Capture job),
-word for word. Commit `.studio/`, then offer to start `/app-studio:build`.
+Give any correction or preference the owner stated to `renaissance-fair:leon` (Capture job),
+word for word. Commit `.studio/`, then offer to start `/renaissance-fair:build`.

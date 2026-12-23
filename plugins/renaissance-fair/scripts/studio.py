@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""App Studio's feature ledger, and a planner for board tasks that can run together."""
+"""Renaissance Fair's feature ledger, and a planner for board tasks that can run together."""
 
 import argparse
 import hashlib
