@@ -15,7 +15,8 @@ Idea: $ARGUMENTS
 
 Start the `renaissance-fair:leon` agent (its Recall job), holding its result until the
 repository exists. Read what the owner has already written about the idea:
-`.studio/` and their idea notes. Never ask what the notes already answer.
+`.studio/` and their idea notes. Never ask what the notes already answer, or what the
+goal of the app makes plain.
 
 The owner can hand over wireframes at any point: photos of sketches, screenshots, PDFs or
 a Figma link. Look at them before asking about screens. Once the repository exists, copy
@@ -24,14 +25,17 @@ image was pasted into the conversation and has no file, ask the owner to save it
 
 ## 2. Interview
 
-Ask one to three questions at a time and let each answer shape the next.
+The interview is for what only the owner knows: what happened to them, and what they want.
+Look up everything else, choose what you would recommend, and carry on. Ask one to three
+questions at a time and let each answer shape the next.
 
 - Ask for stories about the past: "Tell me about the last time you had to chase
   someone for their share." Opinions about a hypothetical app are weak evidence.
 - Ask what they do today, what it costs them, and what they have already tried.
 - Ask who else uses it and what those people want. If strangers can open it, it is
-  public: ask which countries it is for, whether it will make money, and whether the
-  owner runs it as a person or a company.
+  public. Work out from the goal and the owner's other apps which countries it is for,
+  whether it will make money, and whether a person or a company runs it. Play your
+  answers back.
 - Ask once whether they have sketches or wireframes. Walk through what they give you and
   confirm how the screens connect.
 - When they name a feature, ask what it would let them do. The need may have a
@@ -39,8 +43,8 @@ Ask one to three questions at a time and let each answer shape the next.
 - Say so when an idea conflicts with something they said, or already exists as a
   good product.
 
-Before you stop, go through the `renaissance-fair:gap-checklist` skill and ask what only
-the owner can answer.
+Before you stop, answer the `renaissance-fair:gap-checklist` skill yourself. Do not read its
+questions to the owner. It says when one has to be asked.
 
 Stop when you can state all of these without guessing: the problem, who has it,
 the main journey, what the first version must do, what it will not do, the limits
@@ -105,10 +109,11 @@ what all of them found. Record the answers in `.studio/decisions.md`, and `revis
 a feature, repeat the Gaps job once.
 
 Show the owner the mockups, any change Mona made to their wireframes, and the features
-in plain language, with the assumptions, the non-goals and Mona's ranked questions. For a
-public app, say which features the law or an app store asks for. Then ask which to
-approve. Start with anything that puts the app itself in doubt, such as a product that
-already does it. Record only what they approve, quoting them:
+in plain language, with the assumptions, the non-goals, the choices marked `REVIEW`, and any
+question marked `NEEDS OWNER`. Say that the `REVIEW` ones can wait. For a public app, say
+which features the law or an app store asks for. Then ask which to approve. Start with
+anything that puts the app itself in doubt, such as a product that already does it. Record
+only what they approve, quoting them:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" approve F1 F2 --quote "<their words>"
 

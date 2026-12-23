@@ -24,8 +24,9 @@ does not send changes to the team yet, add the note from `discover`.
 ## 2. Specify
 
 1. Mona writes the feature (Spec job), including what it changes in features that exist.
-   Ask the owner only what Mona cannot settle, up to three questions. If a word in the
-   request can mean two things, show the owner which reading was chosen.
+   Mona looks up what the request leaves open, chooses, and marks important choices
+   `REVIEW`. Ask the owner only what comes back as `NEEDS OWNER`. If a word in the request
+   can mean two things, take the likelier reading and show it.
 2. Then, at the same time: Mona's mockup if a screen changes, Vero's test plan, and for a
    public app Mona's legal check if it collects, publishes, sends or charges for
    something new.
@@ -53,12 +54,13 @@ the brief and the interview notes, and ask: **could the team have raised this fi
   have. Add it to `${CLAUDE_PLUGIN_DATA}/learned.md`, which every later app on this
   machine reads, and to `.studio/lessons.md`:
 
-      - [Interview] If the app lists people or groups, how does one ask to be added? (2026-12-23)
+      - [Spec] If the app lists people or groups, how does one ask to be added? (2026-12-23)
 
 - **No.** It was a new wish, a matter of taste, or something only the owner knew. Say so
   and add nothing. A list of everything helps nobody.
 
-Write the question for any app, with no names of apps, people or organisations. Improve
-a similar question instead of adding another. Tell the owner in one line what the team
-will look for from now on, and suggest moving questions that proved useful into the
-`renaissance-fair:gap-checklist` skill, so that every copy of the plugin has them.
+Write it for any app, as something the team can answer from the app's goal, with no names
+of apps, people or organisations. Improve a similar question instead of adding another.
+Tell the owner in one line what the team will look for from now on, and suggest moving
+questions that proved useful into the `renaissance-fair:gap-checklist` skill, so that every
+copy of the plugin has them.

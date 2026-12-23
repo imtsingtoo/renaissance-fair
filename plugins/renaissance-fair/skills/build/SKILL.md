@@ -40,8 +40,9 @@ If `.studio/architecture.md` is missing, or newly approved features do not fit i
 1. Bruno designs it (Architect job), after the mockups and test plan exist: both
    carry decisions the architecture has to match. Mona answers the open questions
    (Answer job).
-2. Append each answer to `.studio/decisions.md`: date, decision, reason, who
-   decided. Entries are never edited; a later entry supersedes an earlier one.
+2. Append each answer to `.studio/decisions.md`: date, decision, reason, source, who
+   decided. Start it with `REVIEW` if it is an important choice made for the owner. Entries
+   are never edited; a later entry supersedes an earlier one.
 3. For each open-source project Bruno wants, a fresh `general-purpose` agent runs the
    `renaissance-fair:open-source-check` skill. Several can run at once. If one fails, Bruno
    picks another. If a verdict needs the owner's yes, ask, and carry on with work that does
@@ -116,7 +117,9 @@ notes are its handover.
 
 ## Questions
 
-Product questions from Bruno and Vero go to Mona. If the answer is `NEEDS OWNER`,
+Product questions from Bruno and Vero go to Mona, who looks up what the brief does not
+settle, and decides. Technical ones Bruno settles the same way. Record important choices as
+`REVIEW` in `.studio/decisions.md` and keep building on them. If the answer is `NEEDS OWNER`,
 block that feature with the question as the reason and carry on with the others.
 
 If the owner asks for something new while you build, run the `renaissance-fair:add` skill
@@ -145,6 +148,8 @@ Commit `.studio/`, then report:
 
 - how to run the app, and what was accepted
 - what is blocked, with the one question that would unblock each
+- choices to review when it suits them: each `REVIEW` entry since the last report, with what
+  was chosen, why, the source, and what changing it would take
 - Mona's proposals, for the owner to approve or reject
 - anything not tested
 - each open-source project the app relies on, its verdict, and what was not checked

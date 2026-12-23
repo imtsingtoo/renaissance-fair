@@ -46,6 +46,10 @@ Open a folder for the app and run:
    the whole team, and the team works out whether it should have thought of it first.
 4. `backlog browser` to watch the kanban board.
 
+**Questions:** the team works answers out from the app's goal, or looks them up, and carries on
+with what it recommends. Important choices are listed for you to review later. It stops to ask
+only about money, publishing, new features, or a mistake that could do harm or not be undone.
+
 **Wireframes:** give Mona photos of sketches, screenshots, PDFs or a Figma link during
 `discover`, or put the files in the app's `.studio/wireframes/` first. The mockups follow
 your screens and layout, and Mona tells you about anything that had to change.
@@ -65,11 +69,11 @@ them.
 
 | File in `.studio/` | Contents |
 | --- | --- |
-| `brief.md` | problem, people, success, non-goals, questions for you |
+| `brief.md` | problem, people, success, non-goals, assumptions |
 | `research.md` | what already exists, and which outside facts were checked |
 | `features.json` | features, criteria, your approval in your words, test evidence |
 | `architecture.md` | how it is built and why |
-| `decisions.md` | append-only log of what was decided and by whom |
+| `decisions.md` | append-only log of what was decided, by whom and why. `REVIEW` marks choices made for you to look at later |
 | `lessons.md` | what Leon already knew, and what this app taught. These stay with the app |
 | `usage.md` | where the tokens went, from Luca |
 | `wireframes/` | your own drawings, kept unchanged |

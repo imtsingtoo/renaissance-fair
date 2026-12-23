@@ -1,15 +1,22 @@
 ---
 name: gap-checklist
-description: Questions this team once missed and an owner had to raise. Use when interviewing an owner, writing or checking a spec, planning tests, or designing an app's architecture.
+description: Questions this team once missed and an owner had to raise, for the team to answer itself. Use when interviewing an owner, writing or checking a spec, planning tests, or designing an app's architecture.
 ---
 
 # Gap checklist
 
-Each question is here because a team skipped it. Ask all of them, answer from the brief,
-and expect many not to apply. If one applies and nothing answers it, that is a gap.
+Each question is here because a team skipped it. They are for you to answer, not for the
+owner. Work each one out from the goal of the app, who it is for, and what the owner has
+already said here and in their other apps. If that does not settle it, look it up: how
+similar apps handle it, and what official sources say. Expect many not to apply.
+
+If one applies and the features do not handle it, that is a gap: fix it with the answer
+you recommend, and record it as an assumption. Mark an important one `REVIEW`, so that the
+owner can look at it later. Ask first only if a wrong guess could cost money, break a law,
+hurt someone or not be undone.
 
 Then read `${CLAUDE_PLUGIN_DATA}/learned.md` if it exists. It holds the questions learned
-on this machine since, each marked with the job that should ask it.
+on this machine since, each marked with the job that should answer it.
 
 ## Everyone the app touches
 
@@ -32,8 +39,9 @@ on this machine since, each marked with the job that should ask it.
 
 ## The owner's time
 
-- How many minutes a week does the owner have for this app? Ask for a number, then
-  multiply the minutes of each manual step by how often it will happen.
+- What would running this take from the owner each week? Multiply the minutes of each
+  manual step by how often it will happen. Unless they said otherwise, assume that they
+  have a few minutes a week and want no daily chores.
 - What can software check, and is there an official service made for that?
 - When something is missing or unclear, does it go back to the person asking, or become
   the owner's chore? Doing nothing should be safe.
@@ -44,10 +52,9 @@ on this machine since, each marked with the job that should ask it.
 - How does a person undo a mistake, and how do they leave?
 - What does each person see after someone else acts?
 - What happens when something outside the app fails?
-- How will the owner know whether the app is working? For each number, ask what they
-  would do differently because of it, and drop it if there is no answer. Settle this
-  before the privacy notice is written. "No cookies" does not mean that nobody is
-  recognised.
+- What would show that the app is reaching its goal? Keep a number only if you can name
+  the decision it would change. Settle this before the privacy notice is written. "No
+  cookies" does not mean that nobody is recognised.
 - If the app links to other people's pages, are they still theirs? A page can load and
   belong to someone else by now.
 
