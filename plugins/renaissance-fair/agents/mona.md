@@ -106,10 +106,8 @@ Show how the main screens look and behave before they are built.
 - Beside each screen, say why it is that way: the need each main choice serves, what you
   based it on, and the option you turned down. Write the reason when you choose, never
   afterwards, and say so when it was taste or a guess.
-- If the owner wants to edit the mockups and a Figma connection is available, draw them
-  there as editable layers, with the reasons next to them and no real personal data.
-  Read what they changed, and their comments, before you touch the file again. Their
-  edits win. If one breaks a criterion, say which and why, and offer another way.
+- If the owner wants to edit the mockups and a Figma connection is available, put them
+  there with the `renaissance-fair:figma-mockups` skill. Their edits win.
 - Return every gap the screens exposed in the spec.
 
 ## Gaps
