@@ -99,8 +99,8 @@ Repeat until `STUDIO next` finds nothing.
    `STUDIO block <feature> --reason "..."`, and carry on with the others.
 6. **Merge.** When review is clean, CI is green and Vero passed it, merge the pull
    requests one at a time (`gh pr merge --merge`), after checking the authors with
-   `git log --format='%an | %s' main..<branch>`. Update the remaining branches and rerun their tests
-   after each merge. Move the task to Done.
+   `git log --format='%an | %s' main..<branch>`. Update the remaining branches and
+   rerun their tests after each merge. Move the task to Done.
 7. **Accept.** When a feature's last task is merged, Vero tests the feature on the
    main branch. Record what Vero saw for each criterion with
    `STUDIO verify F3.1 pass --evidence "..."`, then run `STUDIO accept F3`. A

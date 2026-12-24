@@ -57,10 +57,11 @@ your screens and layout, and Mona tells you about anything that had to change.
 **Reasons:** when the team shows you a screen or a build, it says why it made it that way
 and what it turned down.
 
-**Commit history:** each commit in your app names the agent who did the work as its author, such
-as "Agent Bruno (Developer)", with you as the committer. Pull requests are merged without
-squashing, which would put everything under one name. GitHub's contribution graph counts a
-commit by its author's email, so expect the agents' commits not to appear in yours.
+**Commit history:** each commit in your app names the agent who did the work, as its author
+("Agent Bruno (Developer)") and at the start of its title ("Bruno: Send reminders the day
+before"). The email is yours, so GitHub shows your account beside it and counts it as your
+contribution. Pull requests are merged without squashing, which would put everything under
+one name.
 
 **Figma:** if Claude is connected to your Figma account, ask Mona to put the mockups there, with
 the reasons beside each screen. You edit them, and a script lists exactly what you changed for

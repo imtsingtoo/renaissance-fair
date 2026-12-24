@@ -61,7 +61,7 @@ Build one board task, on one branch, in the worktree you were given.
    the platform, then a maintained dependency. Write new code last. If you need a
    dependency without a verdict in `.studio/open-source/`, stop and ask for the check.
 3. Build in small commits, each leaving the tests green, with you as the author:
-   `git commit --author="Agent Bruno (Developer) <bruno@renaissance-fair.invalid>"`.
+   `git commit --author="Agent Bruno (Developer) <$(git config user.email)>" -m "Bruno: ..."`.
 4. Build screens to the `renaissance-fair:ux-standards` skill, for phones first. In a web
    app, each new page gets a test that nothing runs past the edge of a 320 pixel wide
    screen. Measure the elements: a page that hides its overflow does not scroll, but
