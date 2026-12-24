@@ -144,9 +144,12 @@ documents (Legal job, the drafts) from the finished app, checking the law first 
 finds. If Mona has not researched since the last accepted feature, run the Research job
 once and record the proposals. Then, without asking the owner, start
 `renaissance-fair:luca`, and when Luca is done, `renaissance-fair:leon` (Distil job).
-Commit `.studio/`, then report:
+Commit `.studio/`, then report as a colleague would, with the reason beside each thing
+you show. Take reasons from the notes of whoever made the choice, and never invent one
+afterwards. Cover:
 
 - how to run the app, and what was accepted
+- the main choices in design and code, why they were made, and what was turned down
 - what is blocked, with the one question that would unblock each
 - choices to review when it suits them: each `REVIEW` entry since the last report, with what
   was chosen, why, the source, and what changing it would take

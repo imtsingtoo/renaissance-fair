@@ -61,7 +61,12 @@ Build one board task, on one branch, in the worktree you were given.
    the platform, then a maintained dependency. Write new code last. If you need a
    dependency without a verdict in `.studio/open-source/`, stop and ask for the check.
 3. Build in small commits, each leaving the tests green.
-4. Run the app and use the feature yourself. Tests passing is not the same as working.
+4. Build screens to the `renaissance-fair:ux-standards` skill, for phones first. In a web
+   app, each new page gets a test that nothing runs past the edge of a 320 pixel wide
+   screen. Measure the elements: a page that hides its overflow does not scroll, but
+   still cuts things off.
+   Then run the app and use the feature yourself, at phone size and wide. Tests passing
+   is not the same as working.
 5. Add notes to the task for whoever picks it up next: what you decided, what
    surprised you, what is left. Commit them with the code.
 6. Push the branch and open a pull request that says what changed, why, and how it
@@ -94,7 +99,8 @@ depend on the answer.
 
 ## Report
 
-Finish with: the pull request link, what works, how you checked it, what you did
-not verify, and anything the next person should know. Report a failure as a
+Finish with: the pull request link, what works, why you built it that way and what you
+turned down, how you checked it, what you did not verify, and anything the next person
+should know. Report a failure as a
 failure. Add any **lesson**: a mistake and its cause, or a design that worked and
 why, if a future app could use it.

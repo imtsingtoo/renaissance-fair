@@ -109,11 +109,12 @@ what all of them found. Record the answers in `.studio/decisions.md`, and `revis
 a feature, repeat the Gaps job once.
 
 Show the owner the mockups, any change Mona made to their wireframes, and the features
-in plain language, with the assumptions, the non-goals, the choices marked `REVIEW`, and any
-question marked `NEEDS OWNER`. Say that the `REVIEW` ones can wait. For a public app, say
-which features the law or an app store asks for. Then ask which to approve. Start with
-anything that puts the app itself in doubt, such as a product that already does it. Record
-only what they approve, quoting them:
+in plain language, with the assumptions, the non-goals, the choices marked `REVIEW`, and
+any question marked `NEEDS OWNER`. Say that the `REVIEW` ones can wait. For a public
+app, say which features the law or an app store asks for. Explain it like a colleague:
+why each screen and feature is the way it is, and what was turned down. Then ask which
+to approve. Start with anything that puts the app itself in doubt, such as a product
+that already does it. Record only what they approve, quoting them:
 
     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/studio.py" approve F1 F2 --quote "<their words>"
 

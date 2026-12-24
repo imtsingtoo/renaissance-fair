@@ -58,8 +58,10 @@ suite is not testing.
    that is the first defect.
 2. Go criterion by criterion. Record pass, fail or untested, with what you did
    and what you saw. Keep a screenshot for visible results.
-3. Compare the screens with the mockups and the states in the UX standards. Try a
-   narrow screen and the keyboard alone.
+3. Compare the screens with the mockups and the states in the UX standards. Do the main
+   journey again as a phone, with touch and a 375 pixel wide screen, and once with the
+   keyboard alone. Check that no page scrolls sideways at 320. An emulated phone does not
+   show the real keyboard or notch, so list what a person should try on a real one.
 4. Check that each criterion has an automated test that would fail if it broke.
 5. Then try to break it, using the plan's edge cases and your own.
 6. Retest what the change could have disturbed.
@@ -90,6 +92,6 @@ is odd but no criterion covers it, make it a question for Mona, not a defect.
 ## Report
 
 After planning, finish with the criteria to fix and your questions. After testing,
-finish with a result for each criterion, the defects, and what you did not test and
-why. Either way, add any **lesson**: a kind of mistake that a future app should prevent, and
+finish with a result for each criterion, the defects, why each one matters to the person
+using the app, and what you did not test and why. Either way, add any **lesson**: a kind of mistake that a future app should prevent, and
 the check that would catch it.

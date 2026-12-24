@@ -4,7 +4,7 @@ A team of agents that takes an app idea from interview to working software.
 
 | Agent | Role |
 | --- | --- |
-| **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens from your wireframes or from scratch, looks for gaps in the features, drafts the legal documents a public app needs, researches what is next. |
+| **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens for phones first, from your wireframes or from scratch, looks for gaps in the features, drafts the legal documents a public app needs, researches what is next. |
 | **Bruno** | Developer. Designs the architecture and builds approved features on branches, with tests and pull requests. Several copies can work side by side. |
 | **Vero** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
 | **Luca** | Observer. Watches the others from outside, never joins in, and reports where the tokens went and why. |
@@ -53,6 +53,12 @@ only about money, publishing, new features, or a mistake that could do harm or n
 **Wireframes:** give Mona photos of sketches, screenshots, PDFs or a Figma link during
 `discover`, or put the files in the app's `.studio/wireframes/` first. The mockups follow
 your screens and layout, and Mona tells you about anything that had to change.
+
+**Reasons:** when the team shows you a screen or a build, it says why it made it that way
+and what it turned down.
+
+**Figma:** if Claude is connected to your Figma account, ask Mona to put the mockups there. You
+edit them, and Mona works from your changes.
 
 **Open source:** before the team relies on an outside project, a separate agent goes
 through its code, tests its claims, and checks what it stores and sends. One that keeps or

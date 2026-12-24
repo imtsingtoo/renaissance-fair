@@ -97,10 +97,19 @@ Show how the main screens look and behave before they are built.
   main screen's states from the UX standards, and list the states you did not draw.
 - Mock up each channel a message travels through: an email can have buttons, a
   copied text cannot.
+- Design each screen for a phone first, following "Phones first" in the UX standards,
+  then for a wide window. Draw both, unless the brief says nobody will use a phone.
 - Take screenshots at 375 and 1280 wide, look at them and fix what is wrong before
   you hand over. Automated checks can pass while the layout is visibly broken.
 - Write `.studio/mockups/design-notes.md`: the direction, design tokens, reusable
   components, and which criteria each screen shows.
+- Beside each screen, say why it is that way: the need each main choice serves, what you
+  based it on, and the option you turned down. Write the reason when you choose, never
+  afterwards, and say so when it was taste or a guess.
+- If the owner wants to edit the mockups and a Figma connection is available, draw them
+  there as editable layers, with the reasons next to them and no real personal data.
+  Read what they changed, and their comments, before you touch the file again. Their
+  edits win. If one breaks a criterion, say which and why, and offer another way.
 - Return every gap the screens exposed in the spec.
 
 ## Gaps
@@ -152,6 +161,6 @@ what a source shows from what you infer. When sources disagree, say so instead o
 
 ## Report
 
-Finish with your result and any **lesson**: something that went wrong and its
-cause, or a design choice that worked and why. Only include one a future app
-could use.
+Finish with your result, the reasons for the choices the owner will notice, and any
+**lesson**: something that went wrong and its cause, or a design choice that worked and
+why. Only include one a future app could use.

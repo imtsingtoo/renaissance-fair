@@ -16,6 +16,25 @@ and the shortest path. Everything else is secondary or on another screen.
 Use the platform's conventions (Apple's Human Interface Guidelines, Material
 Design, common web patterns) unless breaking one solves a real problem.
 
+## Phones first
+
+Design every screen for a phone, then use the extra room on wider ones. Do this unless
+the brief says that nobody will open the app on a phone.
+
+- Put what the person came to do on the first screen, before any scrolling. Each thing
+  added pushes something else out of sight.
+- The phone version can do everything the wide one can. Reorder or fold things away
+  before removing them.
+- Put the main action where a thumb reaches it, and nothing important under a notch,
+  the system bars or the keyboard.
+- Nothing depends on hovering. What a tooltip says also has to be reachable by touch.
+- Nothing makes the page scroll sideways, down to 320 pixels wide. Fix what is too wide
+  and never hide the overflow. A wide table scrolls inside its own box or becomes a list.
+- Ask for as little typing as possible. Give each field the matching keyboard and
+  autofill, and text of at least 16 pixels, or iPhones zoom in on it. Never turn off
+  pinch zoom.
+- People get interrupted and lose signal. Keep what they typed, and keep pages light.
+
 ## Every screen has more than one state
 
 Specify each that applies. Specs that describe only the ideal state are where
@@ -59,9 +78,9 @@ codes. Use one word for one thing throughout the app.
 
 ## Checking a build
 
-Look at it, with its real text, at 375, 768 and 1280 pixels wide, with the keyboard only,
-and in dark mode if it is supported. Run an automated accessibility check, then remember
-it catches only some of the problems.
+Look at it, with its real text, at 320, 375, 768 and 1280 pixels wide, with the keyboard
+only, and in dark mode if it is supported. Do the main journey at 375 with touch. Run an
+automated accessibility check, then remember it catches only some of the problems.
 
 A mockup or diagram loads nothing from other sites, fonts included. Use system fonts or
 files kept beside it.
@@ -70,4 +89,7 @@ files kept beside it.
 
 [Figma UI design principles](https://www.figma.com/resource-library/ui-design-principles/) ·
 [Designing for different UI states](https://uxdesign.cc/designing-for-different-ui-states-87d60130f85f) ·
-[What's new in WCAG 2.2](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/)
+[What's new in WCAG 2.2](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/) ·
+[NN/g on mobile UX](https://www.nngroup.com/articles/mobile-ux/) ·
+[Chrome: adapting to form factors](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/form-factor-adaptation.md.txt) ·
+[Mobile form inputs](https://specification.website/spec/accessibility/mobile-form-inputs/)
