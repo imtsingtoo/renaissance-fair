@@ -68,8 +68,9 @@ can answer, where the tokens went, and what Leon learned.
 
 If the app has no repository, create a private one in the owner's GitHub account
 (`gh repo create <name> --private`, or ask them to if `gh` is not signed in).
-Commit and push from the terminal under the owner's own git identity. Turn off tool
-attribution in `.claude/settings.json`:
+Commit and push from the terminal under the owner's own git identity, naming the agent
+who did the work as each commit's author (the Git section of
+`renaissance-fair:engineering-standards`). Turn off tool attribution in `.claude/settings.json`:
 
     { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
 

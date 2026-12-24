@@ -68,10 +68,31 @@ A little duplication is cheaper than the wrong shared abstraction.
 
 ## Git
 
-- Commits and pull requests belong to the owner. Use the git name and email already
-  set on the machine, and push from the terminal with plain `git push`. Add no
-  co-author trailer, "generated with" line, session link or agent name, even where
-  a tool's default is to add one.
+- The author of a commit is the agent whose work it holds, so the history shows who
+  did what. The committer stays the owner: use the git name and email already set on
+  the machine, never change git's settings, and push from the terminal with plain
+  `git push`. Name the author on each commit:
+
+      git commit --author="Agent Bruno (Developer) <bruno@renaissance-fair.invalid>" -m "..."
+
+  | Author | Work |
+  | --- | --- |
+  | `Agent Mona (UX/PM) <mona@renaissance-fair.invalid>` | Brief, criteria, mockups, research, legal drafts |
+  | `Agent Bruno (Developer) <bruno@renaissance-fair.invalid>` | Architecture, code and its tests |
+  | `Agent Vero (QA/Tester) <vero@renaissance-fair.invalid>` | Test plans, test runs, defects |
+  | `Agent Luca (Observer) <luca@renaissance-fair.invalid>` | Token reports |
+  | `Agent Leon (Memory) <leon@renaissance-fair.invalid>` | Lessons |
+  | `Agent Lead (Coordinator) <lead@renaissance-fair.invalid>` | The board, feature status, recorded decisions |
+
+  Addresses ending in `.invalid` can never belong to anyone, so no real person or
+  account gets credited.
+- One agent's work per commit. If two agents changed files, make two commits. Whoever
+  types the command, the author is the one who did the work. Amending keeps the old
+  author, so add a new commit to another agent's work.
+- Merge pull requests with a merge commit. Squashing puts everything under one name.
+- Leave the owner's own commits, and everything already in the history, as they are.
+- The message describes the change. Add no co-author trailer, "generated with" line or
+  session link, even where a tool's default is to add one.
 - One branch per task: `feat/task-12-send-reminders`, `fix/...`.
 - One idea per commit, tests green. The subject is an imperative of about 50
   characters; the body says why.

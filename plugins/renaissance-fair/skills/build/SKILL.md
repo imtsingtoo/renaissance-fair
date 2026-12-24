@@ -22,6 +22,11 @@ this skill again:
 If a build was cut off, by a usage limit for example, look at what each unfinished
 worktree and branch had saved before starting any agent, and redo only what was lost.
 
+Every commit names the agent whose work it holds as its author, as the Git section of
+`renaissance-fair:engineering-standards` sets out. Read that section before you commit.
+When you commit an agent's files for it, it is still the author; your own are the board,
+feature status and recorded decisions.
+
 ## Start
 
 1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
@@ -93,7 +98,8 @@ Repeat until `STUDIO next` finds nothing.
    After three rounds, move the task to Blocked, run
    `STUDIO block <feature> --reason "..."`, and carry on with the others.
 6. **Merge.** When review is clean, CI is green and Vero passed it, merge the pull
-   requests one at a time. Update the remaining branches and rerun their tests
+   requests one at a time (`gh pr merge --merge`), after checking the authors with
+   `git log --format='%an | %s' main..<branch>`. Update the remaining branches and rerun their tests
    after each merge. Move the task to Done.
 7. **Accept.** When a feature's last task is merged, Vero tests the feature on the
    main branch. Record what Vero saw for each criterion with
