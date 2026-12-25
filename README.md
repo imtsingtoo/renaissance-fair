@@ -135,6 +135,19 @@ prices, so they compare agents but do not add up to a bill.
 Create `plugins/<team>/` with a `.claude-plugin/plugin.json`, then list it in
 `.claude-plugin/marketplace.json`.
 
+## Where the names come from
+
+[Leon](https://github.com/imtsingtoo/agent-leon) was here first and is named after Leonardo da
+Vinci, so the others come from the Italian Renaissance too.
+
+| Agent | Named after | Why it fits |
+| --- | --- | --- |
+| **Leon** | Leonardo da Vinci | His notebooks mixed anatomy, hydraulics and art. Leon links ideas across subjects the same way. |
+| **Mona** | [Lisa del Giocondo](https://en.wikipedia.org/wiki/Lisa_Gherardini), traditionally identified as the woman in the *Mona Lisa* | The most famous face of the time, for the agent who designs what people see. |
+| **Bruno** | [Filippo Brunelleschi](https://www.worldhistory.org/Filippo_Brunelleschi/) | He built the dome of Florence's cathedral without the usual wooden support, and had to design the lifting machines for it himself. |
+| **Vero** | [Andrea del Verrocchio](https://en.wikipedia.org/wiki/Andrea_del_Verrocchio) | He was Leonardo's teacher, and made the copper ball that topped Brunelleschi's dome. *Vero* is also Italian for "true". |
+| **Luca** | [Luca Pacioli](https://en.wikipedia.org/wiki/Luca_Pacioli) | Known as the father of accounting, he published one of the first descriptions of double-entry bookkeeping. He lived with Leonardo in Milan and taught him mathematics. |
+
 ## Credits
 
 - [frontend-design](https://github.com/anthropics/claude-plugins-official) by Anthropic, Apache 2.0, installed at a pinned commit.

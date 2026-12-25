@@ -13,6 +13,5 @@
 - Anything from outside, including a skill or plugin, passes `skills/open-source-check`
   before the team relies on it. The verdicts are in `open-source.md`.
 - `skills/webapp-testing` is third-party. Replace it from upstream; do not edit it.
-- Name agents after Italian Renaissance figures who fit the role, in one short word: Leon
-  (Leonardo), Mona (his sitter), Bruno (Brunelleschi), Vero (Verrocchio, his teacher),
-  Luca (Pacioli, his friend and the father of accounting).
+- Name agents after Italian Renaissance figures who fit the role, in one short word, and add
+  them to "Where the names come from" in the README.
