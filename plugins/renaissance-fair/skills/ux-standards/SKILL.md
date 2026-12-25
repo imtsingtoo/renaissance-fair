@@ -25,8 +25,9 @@ the brief says that nobody will open the app on a phone.
   phone that is 360 by 640 pixels. Each thing added pushes something else out of sight.
 - The phone version can do everything the wide one can. Reorder or fold things away
   before removing them.
-- Put the main action where a thumb reaches it, and nothing important under a notch,
-  the system bars or the keyboard.
+- Put the main action in the middle or lower part of the screen, and nothing important under
+  a notch, the system bars or the keyboard. People change their grip all the time, and
+  [tap the middle most accurately](https://uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php).
 - Nothing depends on hovering. What a tooltip says also has to be reachable by touch.
 - Nothing makes the page scroll sideways, down to 320 pixels wide. Fix what is too wide
   and never hide the overflow. A wide table scrolls inside its own box or becomes a list.
@@ -34,7 +35,9 @@ the brief says that nobody will open the app on a phone.
   addresses wrap, and fields keep to the width of the screen.
 - After every press, the answer is on the screen without scrolling, also when something
   went wrong. When the app sends someone to a field, its label is in view too.
-- In a list, the whole row can be tapped, not only the name in it.
+- In a list, the whole row can be tapped, not only the name in it. Keep one short link on the
+  name and stretch its area over the row. A link around everything makes a screen reader
+  [read it all out](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html).
 - Links shared in a social or chat app often open in that app's own browser. Open no new
   windows, and offer copying in case sharing or downloading is refused there.
 - Ask for as little typing as possible. Give each field the matching keyboard and

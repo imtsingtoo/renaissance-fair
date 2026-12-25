@@ -25,8 +25,12 @@ The repository's own conventions win over this file where they differ.
   request. A timed cache can still give the first visitor after the change
   [the old page](https://nextjs.org/docs/app/guides/incremental-static-regeneration).
 - Before deleting or replacing a record, take its lock and then read it again. A guard in one
-  tab's memory does not protect storage that other tabs and devices share.
-- Number a new item from the highest number so far, never from a count.
+  tab's memory does not protect storage that other tabs and devices share. A lock that can
+  expire is [not enough either](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html):
+  a paused program wakes up and writes anyway. Let the storage refuse a write whose version is
+  out of date.
+- Let the database hand out numbers, and accept gaps. A count repeats a number after a
+  deletion, and "highest plus one" does when two run at once.
 - Copy amounts and terms into the record when they take effect, so that later edits
   cannot change the past.
 - Count repeating dates from the first one, never from the previous one: 31 January,
@@ -62,7 +66,11 @@ section banners. When you change code, update or remove the comments beside it.
   one at a time, and test each trigger alone.
 - Test that a failed check stops the build, not only that the check finds the problem.
 - Block outside calls while tests run, so that a test never reaches a real service.
-- Fake only what you do not own or cannot control: network, clock, randomness.
+- Fake only what you do not own or cannot control: network, clock, randomness. Put an outside
+  service behind a small module of your own, and fake that. A fake
+  [keeps the old behaviour](https://testing.googleblog.com/2020/07/testing-on-toilet-dont-mock-types-you.html)
+  when the service changes, so test the module against the real one, apart from the other
+  tests.
 - No sleeps, shared state or order dependence. Fix a flaky test or its cause. A test that
   has to see a brief state holds it until it has been seen.
 - Try the rules on the complete data before trusting them. A sample hides the odd records.
@@ -122,7 +130,8 @@ A little duplication is cheaper than the wrong shared abstraction.
 Secrets stay in the environment. Parameterise queries, escape output, check
 permission on the server for every request, collect the least personal data that
 works. Add a dependency only after the `renaissance-fair:open-source-check` skill clears
-that version, and pin it.
+that version, and pin it. A pinned version [keeps its known holes
+too](https://arxiv.org/abs/2502.06662), so look for security updates before each release.
 
 Write a check on input as what is allowed, not as a list of what is forbidden. Forbidden
 lists have gaps.

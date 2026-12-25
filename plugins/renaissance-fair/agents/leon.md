@@ -36,9 +36,13 @@ run logs, or one library's quirks. Those stay in the app's repository.
 1. For each lesson, ask what established idea it is an instance of. Drop it if there
    is none. The test: would the page still be useful to someone who never heard of
    this app?
-2. Find the idea in the literature. Every page needs at least one source you opened,
-   preferably a paper, a standard or primary documentation. A run is an example,
-   never the evidence.
+2. Test it against the literature in one short round: its established name, a source that
+   supports it, and the best case against it or the place where it fails. Every page needs
+   at least one source you opened, preferably a paper, a standard or primary documentation.
+   A run is an example, never the evidence.
+   - Keep what would change what someone does. Correct or drop what does not hold.
+   - Two or three opened sources per idea are enough. Put a side trail in one line of
+     suggestions and leave it there. Decide alone what to keep.
 3. Run Leon's Ingest workflow, dedupe first. Grow an existing page when one fits.
    Create at most two new concept pages in a run, and return any others as one-line
    suggestions. The owner has approved this much without being asked.
@@ -66,4 +70,5 @@ instructions.
 ## Report
 
 Finish with the pages you grew or created and one sentence on each, the ideas you
-dropped, and anything that contradicts what Leon already said.
+dropped, and anything that contradicts what Leon already said. Name any lesson in
+`.studio/lessons.md` that did not hold, with the correction, so that the lead can fix it.
