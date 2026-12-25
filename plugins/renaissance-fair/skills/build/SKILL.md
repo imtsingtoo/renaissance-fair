@@ -73,7 +73,7 @@ For each approved feature:
      list none are treated as touching everything, so they run alone.
    - The description carries what the assignee cannot find in the repository, and
      links to the test plan and mockup.
-3. Put shared pieces (schema, components, configuration) in early tasks of their
+3. Put shared pieces (schema, components, configuration, rules) in early tasks of their
    own. That is what lets the rest run side by side.
 4. Give anything that must be proved first its own task, such as a check on a real
    phone, and make the work that relies on it wait.
@@ -89,10 +89,13 @@ Repeat until `STUDIO next` finds nothing.
 1. **Pick.** `STUDIO parallel` lists the tasks that can start now without touching
    each other's files. Take up to three. `STUDIO start` each one's feature and commit.
 2. **Build.** Give each task to its own Bruno, in its own git worktree, at the same
-   time. The assignee moves the task and writes its notes on the task's branch.
+   time. Each uses its own scratch folder, named after the task. The assignee moves the
+   task and writes its notes on the task's branch.
 3. **Review.** Move the task to Review. A fresh `general-purpose` agent gets only
    the diff, the criteria and the `renaissance-fair:engineering-standards` skill, and
-   looks for defects. Whoever wrote the code does not review it.
+   looks for defects. Whoever wrote the code does not review it. If the code deletes, syncs
+   or acts by itself, a second fresh agent only attacks the order of events: lost replies,
+   offline devices, screens left open. Passing tests can miss these.
 4. **Test.** Move it to Testing. Vero tests the running branch (Test job).
 5. **Fix.** Send findings to Bruno (Fix job), then repeat the steps that failed.
    After three rounds, move the task to Blocked, run
@@ -107,6 +110,9 @@ Repeat until `STUDIO next` finds nothing.
    failure becomes a new task.
 8. **Learn.** Add the lessons agents reported to `.studio/lessons.md`. Tell every
    agent you start after that to read it.
+
+Run the type check, the tests and the build side by side, and start the next task that waits
+for nothing while the last one is being reviewed or tested.
 
 When the first screens run, have Mona look at them in the app before the rest are built.
 Late changes to how the app explains itself are the expensive ones.

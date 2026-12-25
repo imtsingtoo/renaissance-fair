@@ -21,8 +21,8 @@ Design, common web patterns) unless breaking one solves a real problem.
 Design every screen for a phone, then use the extra room on wider ones. Do this unless
 the brief says that nobody will open the app on a phone.
 
-- Put what the person came to do on the first screen, before any scrolling. Each thing
-  added pushes something else out of sight.
+- Put what the person came to do on the first screen, before any scrolling. On a small
+  phone that is 360 by 640 pixels. Each thing added pushes something else out of sight.
 - The phone version can do everything the wide one can. Reorder or fold things away
   before removing them.
 - Put the main action where a thumb reaches it, and nothing important under a notch,
@@ -30,6 +30,13 @@ the brief says that nobody will open the app on a phone.
 - Nothing depends on hovering. What a tooltip says also has to be reachable by touch.
 - Nothing makes the page scroll sideways, down to 320 pixels wide. Fix what is too wide
   and never hide the overflow. A wide table scrolls inside its own box or becomes a list.
+- Many people enlarge their text. At 200% nothing is cut off or covered: long words and
+  addresses wrap, and fields keep to the width of the screen.
+- After every press, the answer is on the screen without scrolling, also when something
+  went wrong. When the app sends someone to a field, its label is in view too.
+- In a list, the whole row can be tapped, not only the name in it.
+- Links shared in a social or chat app often open in that app's own browser. Open no new
+  windows, and offer copying in case sharing or downloading is refused there.
 - Ask for as little typing as possible. Give each field the matching keyboard and
   autofill, and text of at least 16 pixels, or iPhones zoom in on it. Never turn off
   pinch zoom.
@@ -74,12 +81,14 @@ unfinished-looking apps come from.
 ## Copy
 
 Buttons name the action: "Send reminder", not "Submit". Errors avoid blame and
-codes. Use one word for one thing throughout the app.
+codes. Use one word for one thing throughout the app. Read each label beside its
+neighbours, because they can change what it seems to mean.
 
 ## Checking a build
 
 Look at it, with its real text, at 320, 375, 768 and 1280 pixels wide, with the keyboard
-only, and in dark mode if it is supported. Do the main journey at 375 with touch. Run an
+only, and in dark mode if it is supported. Look again at 390 with the text at 200%, and
+with a phone held sideways. Do the main journey at 375 with touch. Run an
 automated accessibility check, then remember it catches only some of the problems.
 
 A mockup or diagram loads nothing from other sites, fonts included. Use system fonts or
@@ -90,6 +99,7 @@ files kept beside it.
 [Figma UI design principles](https://www.figma.com/resource-library/ui-design-principles/) ·
 [Designing for different UI states](https://uxdesign.cc/designing-for-different-ui-states-87d60130f85f) ·
 [What's new in WCAG 2.2](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/) ·
+[WCAG: resizing text to 200%](https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html) ·
 [NN/g on mobile UX](https://www.nngroup.com/articles/mobile-ux/) ·
 [Chrome: adapting to form factors](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/form-factor-adaptation.md.txt) ·
 [Mobile form inputs](https://specification.website/spec/accessibility/mobile-form-inputs/)

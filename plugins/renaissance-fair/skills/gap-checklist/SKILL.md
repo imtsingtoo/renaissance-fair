@@ -18,6 +18,13 @@ hurt someone or not be undone.
 Then read `${CLAUDE_PLUGIN_DATA}/learned.md` if it exists. It holds the questions learned
 on this machine since, each marked with the job that should answer it.
 
+## Before designing anything
+
+- What do these people use for this today, and can their real content move to the app? If
+  not, improve what they use instead of replacing it.
+- What is the smallest piece that delivers the wish? Offer that first.
+- Does each built-in feature you count on exist on their devices and in their language?
+
 ## Everyone the app touches
 
 - Who is the app about, besides the people who use it? How do they find out they are in
@@ -46,6 +53,8 @@ on this machine since, each marked with the job that should answer it.
   manual step by how often it will happen. Unless they said otherwise, assume that they
   have a few minutes a week and want no daily chores.
 - What can software check, and is there an official service made for that?
+- Can a word in the request mean two things, such as "verified" or "automatic"? Write
+  down which one you took, and show it to them.
 - When something is missing or unclear, does it go back to the person asking, or become
   the owner's chore? Doing nothing should be safe.
 
@@ -55,6 +64,11 @@ on this machine since, each marked with the job that should answer it.
 - How does a person undo a mistake, and how do they leave?
 - What does each person see after someone else acts?
 - What happens when something outside the app fails?
+- If a rule decides an order, progress or reminders, what does it do after weeks of use,
+  for the ideal person and for the one who struggles most? Simulate it before settling it.
+- What if someone carries on after a success or an error: save, change, save again?
+- What if they leave while something loads, or the system closes the app in the middle of an
+  edit? Try it with the largest real file.
 - What would show that the app is reaching its goal? Keep a number only if you can name
   the decision it would change. Settle this before the privacy notice is written. "No
   cookies" does not mean that nobody is recognised.
@@ -65,11 +79,20 @@ on this machine since, each marked with the job that should answer it.
 ## Behind the screen
 
 - Will the code be public? If so, what do the data files and the git history show?
-- When something is deleted, is it gone from raw files, caches, logs and history, or only
-  from the page?
+- When something is deleted, is it gone from raw files, caches, logs, the database's own
+  side files and history, or only from the page?
+- When a value is missing, could it arrive as 0 or as empty text, and be taken for real?
+- If the app changes a setting that it does not own, does it record that it did? What if the
+  setting was already on, is changed elsewhere, or the app is removed while it is on?
+- If setup needs several permissions, what does the person see when only some are granted?
+- Before the first install on a real device, can the source and the signing key be recovered
+  without this computer?
 - Do the rules that keep personal data out run on every saved file, including page titles
   and logs?
 
 ## Once strangers can open it
 
+- If the app runs on a service's free plan, do that plan's limits, terms and data
+  agreement allow what the app does? They can be weaker than the paid plan's.
+  Look all of them up again if the plan moves to another service.
 - Which laws and store rules apply? Use the `renaissance-fair:legal-standards` skill.

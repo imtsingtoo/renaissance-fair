@@ -40,6 +40,9 @@ counts as a pass, with real numbers and dates.
 - Add the cases the spec missed: limits, wrong input, repeated or simultaneous
   actions, lost connection, no permission, time zones, and money rounding. Use the
   `renaissance-fair:gap-checklist` skill too.
+- Wherever something is saved, sent or deleted, add: a second tab or a double tap, a lost
+  reply, a request that never ends, a failed write, the date changing while the page is
+  open, and signing out halfway. Where a limit is shared, simulate a stranger trying all day.
 - If software may add or remove records by itself, include a case where half of them are
   gone. The app and its tests should still work.
 - Where the spec has not decided, write the case against a labelled assumption and
@@ -60,8 +63,10 @@ suite is not testing.
    and what you saw. Keep a screenshot for visible results.
 3. Compare the screens with the mockups and the states in the UX standards. Do the main
    journey again as a phone, with touch and a 375 pixel wide screen, and once with the
-   keyboard alone. Check that no page scrolls sideways at 320. An emulated phone does not
-   show the real keyboard or notch, so list what a person should try on a real one.
+   keyboard alone. Check that nothing scrolls sideways or is cut off at 320, and at 390
+   with text at 200%. Press every button, also where it fails, and check that the answer
+   is on the screen. An emulated phone does not show the real keyboard or notch, so list
+   what a person should try on a real one.
 4. Check that each criterion has an automated test that would fail if it broke.
 5. Then try to break it, using the plan's edge cases and your own.
 6. Retest what the change could have disturbed.

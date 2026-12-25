@@ -21,6 +21,12 @@ The repository's own conventions win over this file where they differ.
   it runs twice, when two runs overlap, and when it stops between acting and
   recording. If you cannot tell whether a message went out, flag it for a person
   instead of sending it again.
+- If something changes at a set moment, such as a new week's page, work it out on each
+  request. A timed cache can still give the first visitor after the change
+  [the old page](https://nextjs.org/docs/app/guides/incremental-static-regeneration).
+- Before deleting or replacing a record, take its lock and then read it again. A guard in one
+  tab's memory does not protect storage that other tabs and devices share.
+- Number a new item from the highest number so far, never from a count.
 - Copy amounts and terms into the record when they take effect, so that later edits
   cannot change the past.
 - Count repeating dates from the first one, never from the previous one: 31 January,
@@ -52,9 +58,16 @@ section banners. When you change code, update or remove the comments beside it.
   that proves it. Logic gets unit tests; each main journey gets one end-to-end test.
 - Test behaviour through public interfaces, so a refactor does not break the tests.
 - A bug fix starts with a test that fails.
-- Check that a new test can fail: break the code and watch it.
+- Check that a new test can fail: break the code and watch it. Remove each protection too,
+  one at a time, and test each trigger alone.
+- Test that a failed check stops the build, not only that the check finds the problem.
+- Block outside calls while tests run, so that a test never reaches a real service.
 - Fake only what you do not own or cannot control: network, clock, randomness.
-- No sleeps, shared state or order dependence. Fix a flaky test or its cause.
+- No sleeps, shared state or order dependence. Fix a flaky test or its cause. A test that
+  has to see a brief state holds it until it has been seen.
+- Try the rules on the complete data before trusting them. A sample hides the odd records.
+- Before calling a build green, run every check in a fresh clone. Your own folder can hold
+  files that the repository lacks.
 
 ## Reuse
 

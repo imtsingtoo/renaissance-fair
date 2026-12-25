@@ -64,10 +64,11 @@ Build one board task, on one branch, in the worktree you were given.
    `git commit --author="Agent Bruno (Developer) <$(git config user.email)>" -m "Bruno: ..."`.
 4. Build screens to the `renaissance-fair:ux-standards` skill, for phones first. In a web
    app, each new page gets a test that nothing runs past the edge of a 320 pixel wide
-   screen. Measure the elements: a page that hides its overflow does not scroll, but
-   still cuts things off.
+   screen, or a 390 one with text at 200%. Measure the elements: a page that hides its
+   overflow does not scroll, but still cuts things off.
    Then run the app and use the feature yourself, at phone size and wide. Tests passing
-   is not the same as working.
+   is not the same as working. Where it saves, sends or deletes, also try a second tab, a
+   double tap, a lost reply, a request that never ends and a failed write.
 5. Add notes to the task for whoever picks it up next: what you decided, what
    surprised you, what is left. Commit them with the code.
 6. Push the branch and open a pull request that says what changed, why, and how it
