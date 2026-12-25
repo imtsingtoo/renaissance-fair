@@ -33,7 +33,8 @@ feature status and recorded decisions.
    approved, stop and tell the owner. Never approve a feature yourself.
 2. Start the `renaissance-fair:leon` agent (its Recall job), also when discovery already ran
    it, and wait. No other agent starts until `.studio/lessons.md` opens with what Leon found,
-   or says that nothing applied or that the vault could not be reached.
+   or says that nothing applied or that the vault could not be reached. If
+   `${CLAUDE_PLUGIN_DATA}/next-time.md` exists, give each agent the improvement for its role.
 3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md@2.0.5`, the version that was checked), run
    `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
    and set this line in `.backlog/config.yml`:
@@ -159,6 +160,12 @@ documents (Legal job, the drafts) from the finished app, checking the law first 
 finds. If Mona has not researched since the last accepted feature, run the Research job
 once and record the proposals. Then, without asking the owner, start
 `renaissance-fair:luca`, and when Luca is done, `renaissance-fair:leon` (Distil job).
+
+Then write `${CLAUDE_PLUGIN_DATA}/next-time.md` anew: one improvement for each role, yours
+included, taken from the agents' lessons and Luca's findings. Say what to do differently, so
+that Luca can see on the next app whether it was done. Keep one that was not tried yet, drop
+one that did not help, and name no app or person.
+
 Commit `.studio/`, then report as a colleague would, with the reason beside each thing
 you show. Take reasons from the notes of whoever made the choice, and never invent one
 afterwards. Cover:
@@ -168,7 +175,7 @@ afterwards. Cover:
 - which past lessons and concepts shaped those choices, from Luca. If none did, or Leon's
   vault could not be reached, say that
 - each unusual idea that was tried, what it was compared with, and which one was kept, and
-  any habit borrowed from another role that is worth keeping
+  any borrowed habit or improvement from last time that is worth keeping for good
 - what is blocked, with the one question that would unblock each
 - choices to review when it suits them: each `REVIEW` entry since the last report, with what
   was chosen, why, the source, and what changing it would take

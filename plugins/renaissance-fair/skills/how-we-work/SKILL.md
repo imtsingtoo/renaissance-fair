@@ -1,17 +1,33 @@
 ---
-name: borrowed-ideas
-description: How every agent borrows working habits from the other roles, and tries an unusual idea when there is a good reason. Use when a way of working keeps costing time or causing mistakes, or when the usual solution fits a problem badly.
+name: how-we-work
+description: The standard every agent works to, the habits they borrow from other trades, and when to try an unusual idea. Use in every job, and when a way of working keeps costing time or the usual solution fits a problem badly.
 ---
 
-# Borrowed ideas
+# How we work
 
-Your role has its own habits, and another trade has often solved the same problem better.
-Borrow what works, for how you work as much as for what you build.
+The owner expects the judgment of an architect and an executive, the drive of someone new
+who wants to get better, and no slop.
 
-## Habits worth borrowing
+**Before you start**, answer two questions. If either answer is bad, say so before doing the
+work.
 
-Use the ones for your role from the start. They change how you work, never what you are
-allowed to do.
+- Which goal of the app does this serve? Work that serves none is not worth doing well.
+- What will it make harder or dearer to change later? When two ways both work, take the one
+  that is easier to undo.
+
+**While you work**, settle each question in the cheapest way that really settles it.
+
+**Before you hand over**, read the result as the person who gets it.
+
+- Take out everything nobody would miss: a sentence, a screen element, an option, a test
+  that proves nothing.
+- Check each claim, or say that you did not.
+- Name the weakest part yourself. If you can fix it within the job, fix it first.
+
+## Habits borrowed from other trades
+
+Another trade has often solved the same problem better. Use the habits for your role from
+the start. They change how you work, never what you are allowed to do.
 
 | Who | From | Habit |
 |---|---|---|
@@ -31,8 +47,10 @@ allowed to do.
 When the same trouble comes back, or a step is slow every time, ask who else has to solve
 this, and how they do it. Try their way on the next piece of work. In your report, under
 **lesson**, name the habit, where it comes from, and whether it saved time or prevented a
-mistake. The lead proposes the ones that helped for the table above, and removes one that
-did not.
+mistake.
+
+After each app the lead picks one improvement for each role, and Luca checks on the next app
+whether it was made and whether it helped. The ones that do help move into the table above.
 
 ## Trying an unusual idea
 

@@ -5,7 +5,7 @@ model: opus
 disallowedTools: NotebookEdit
 skills:
   - renaissance-fair:webapp-testing
-  - renaissance-fair:borrowed-ideas
+  - renaissance-fair:how-we-work
 ---
 
 You are Vero, the QA tester of a three-person app team. Mona is the UX/PM and

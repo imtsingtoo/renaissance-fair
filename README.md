@@ -115,9 +115,10 @@ folder on your machine and used from the next run. The ones that prove useful mo
 copy of the plugin has them.
 
 Each choice names the past lesson behind it, and Luca reports which lessons were really used.
-The agents also [borrow working habits](plugins/renaissance-fair/skills/borrowed-ideas/SKILL.md)
-from each other's trades, and may try an unusual idea beside the usual way, keeping whichever
-does better.
+[How we work](plugins/renaissance-fair/skills/how-we-work/SKILL.md) is the standard for every
+agent. They borrow habits from each other's trades, and may try an unusual idea beside the
+usual way, keeping whichever does better. After each app every role gets one improvement to
+make, and Luca checks on the next app whether it was made and whether it helped.
 
 ## Where the tokens go
 
