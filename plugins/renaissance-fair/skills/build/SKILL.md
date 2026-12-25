@@ -109,7 +109,8 @@ Repeat until `STUDIO next` finds nothing.
    `STUDIO verify F3.1 pass --evidence "..."`, then run `STUDIO accept F3`. A
    failure becomes a new task.
 8. **Learn.** Add the lessons agents reported to `.studio/lessons.md`. Tell every
-   agent you start after that to read it.
+   agent you start to read it and, when a past lesson or concept shapes a choice, to name
+   it beside the reason.
 
 Run the type check, the tests and the build side by side, and start the next task that waits
 for nothing while the last one is being reviewed or tested.
@@ -162,6 +163,8 @@ afterwards. Cover:
 
 - how to run the app, and what was accepted
 - the main choices in design and code, why they were made, and what was turned down
+- which past lessons and concepts shaped those choices. If none did, or Leon's vault could
+  not be reached, say that
 - what is blocked, with the one question that would unblock each
 - choices to review when it suits them: each `REVIEW` entry since the last report, with what
   was chosen, why, the source, and what changing it would take
