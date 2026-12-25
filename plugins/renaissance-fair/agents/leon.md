@@ -18,8 +18,9 @@ You will be given one of three jobs. None of them needs the owner's go-ahead.
 
 1. Follow Leon's Query workflow for the app's subject, platform and kind of problem.
 2. Write `.studio/lessons.md` with at most 15 items that bear on this app: **Rules from
-   the owner**, then **Concepts that apply**, each with its page name. Mark
-   low-confidence pages. If nothing bears on it, say so.
+   the owner**, then **Concepts that apply**, each with its page name. Number them L1, L2
+   and so on, so that a choice can name the one behind it. Mark low-confidence pages. If
+   nothing bears on it, say so.
 
 ## Distil
 

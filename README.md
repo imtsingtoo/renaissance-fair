@@ -7,7 +7,7 @@ A team of agents that takes an app idea from interview to working software.
 | **Mona** | UX/PM. Interviews you, writes acceptance criteria, mocks up screens for phones first, from your wireframes or from scratch, looks for gaps in the features, drafts the legal documents a public app needs, researches what is next. |
 | **Bruno** | Developer. Designs the architecture and builds approved features on branches, with tests and pull requests. Several copies can work side by side. |
 | **Vero** | QA. Plans tests before a feature is built, then tests the running app against every criterion. Never changes the code. |
-| **Luca** | Observer. Watches the others from outside, never joins in, and reports where the tokens went and why. |
+| **Luca** | Observer. Watches the others from outside, never joins in, and reports where the tokens went and why, and which past lessons the team really used. |
 | **[Leon](https://github.com/imtsingtoo/agent-leon)** | Memory. Recalls what you already know before a run, and distils general technology concepts into your knowledge base after it. |
 
 ```mermaid
@@ -88,7 +88,7 @@ them.
 | `architecture.md` | how it is built and why |
 | `decisions.md` | append-only log of what was decided, by whom and why. `REVIEW` marks choices made for you to look at later |
 | `lessons.md` | what Leon already knew, and what this app taught. These stay with the app |
-| `usage.md` | where the tokens went, from Luca |
+| `usage.md` | where the tokens went and which past lessons were used, from Luca |
 | `wireframes/` | your own drawings, kept unchanged |
 | `legal/` | for a public app: which rules apply, with sources, and the drafted documents |
 | `open-source/` | for each outside project: what its code really does, and the verdict |
