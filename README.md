@@ -86,7 +86,7 @@ them.
 | `research.md` | what already exists, and which outside facts were checked |
 | `features.json` | features, criteria, your approval in your words, test evidence |
 | `architecture.md` | how it is built and why |
-| `decisions.md` | append-only log of what was decided, by whom and why. `REVIEW` marks choices made for you to look at later |
+| `decisions.md` | append-only log of what was decided, by whom and why. `REVIEW` marks choices made for you to look at later, and `TRIED` marks an unusual idea and how it did against the usual way |
 | `lessons.md` | what Leon already knew, and what this app taught. These stay with the app |
 | `usage.md` | where the tokens went and which past lessons were used, from Luca |
 | `wireframes/` | your own drawings, kept unchanged |
@@ -113,6 +113,11 @@ app, such as "how does someone ask to be added?". New questions are kept in the 
 folder on your machine and used from the next run. The ones that prove useful move into
 [`gap-checklist`](plugins/renaissance-fair/skills/gap-checklist/SKILL.md), so that every
 copy of the plugin has them.
+
+Each choice names the past lesson behind it, and Luca reports which lessons were really used.
+The agents also [borrow working habits](plugins/renaissance-fair/skills/borrowed-ideas/SKILL.md)
+from each other's trades, and may try an unusual idea beside the usual way, keeping whichever
+does better.
 
 ## Where the tokens go
 

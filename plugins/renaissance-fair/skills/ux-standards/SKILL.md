@@ -14,7 +14,10 @@ Name the one thing the person came to do. It gets the strongest visual weight
 and the shortest path. Everything else is secondary or on another screen.
 
 Use the platform's conventions (Apple's Human Interface Guidelines, Material
-Design, common web patterns) unless breaking one solves a real problem.
+Design, common web patterns) unless breaking one solves a real problem. When you have a good
+reason for an unusual design, or one borrowed from another field, mock it up beside the usual
+one and walk the same task through both. Keep the one that takes less effort or fewer
+mistakes, and record it as a `TRIED` decision, with what it was compared with.
 
 ## Phones first
 

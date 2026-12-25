@@ -31,7 +31,9 @@ feature status and recorded decisions.
 
 1. Run `STUDIO check` and `STUDIO status`. If the check fails, or nothing is
    approved, stop and tell the owner. Never approve a feature yourself.
-2. Start the `renaissance-fair:leon` agent (its Recall job).
+2. Start the `renaissance-fair:leon` agent (its Recall job), also when discovery already ran
+   it, and wait. No other agent starts until `.studio/lessons.md` opens with what Leon found,
+   or says that nothing applied or that the vault could not be reached.
 3. If there is no board, install Backlog.md if needed (`npm i -g backlog.md@2.0.5`, the version that was checked), run
    `backlog init "<app>" --defaults --no-agent-instructions --backlog-dir .backlog`,
    and set this line in `.backlog/config.yml`:
@@ -165,6 +167,8 @@ afterwards. Cover:
 - the main choices in design and code, why they were made, and what was turned down
 - which past lessons and concepts shaped those choices, from Luca. If none did, or Leon's
   vault could not be reached, say that
+- each unusual idea that was tried, what it was compared with, and which one was kept, and
+  any habit borrowed from another role that is worth keeping
 - what is blocked, with the one question that would unblock each
 - choices to review when it suits them: each `REVIEW` entry since the last report, with what
   was chosen, why, the source, and what changing it would take
